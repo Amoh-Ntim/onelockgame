@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Lock · Animation library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c202b;color:#f7e9d2;font:16px system-ui}header,main{max-width:1200px;margin:auto;padding:28px}h1{font-size:36px;margin:0}p{color:#bacdd0;line-height:1.6;max-width:900px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button,select,input{font:inherit}button,select{padding:9px 14px;border:1px solid #526c73;border-radius:7px;background:#203c49;color:#fff;cursor:pointer}button[aria-pressed=true],button.primary{background:#e3b35d;color:#162933;border-color:#e3b35d}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}.card{background:#16333f;border:1px solid #34515b;border-radius:12px;overflow:hidden}.card h2{font-size:18px;margin:14px}.stage{display:block;width:100%;height:265px;background:#173845}.check .stage{background:repeating-conic-gradient(#bbc5c9 0% 25%,#e2e7e8 0% 50%) 0/20px 20px}.light .stage{background:#f8ecd8}canvas{width:100%;height:100%;object-fit:contain}.controls{padding:14px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.controls input{width:100%;accent-color:#e3b35d}.meta{font-size:13px;color:#b5c9ce;padding:0 14px 15px}.meta a{color:#e3b35d}small{color:#b5c9ce}footer{padding:28px;text-align:center;color:#aac1c8}@media(max-width:500px){header,main{padding:18px}h1{font-size:28px}}
+</style>
+<header><small>ONE LOCK / CAPTAIN KOJO</small><h1>Every action, frame by frame.</h1>
+<p>57 animation clips · 342 frames · 19 generated sheets. Play an action or scrub its six frames. The new strips are separate assets; the game still uses its existing animation system.</p>
+<nav id="groups" aria-label="Filter clips"><button data-group="all" aria-pressed="true">All</button><button data-group="captain" aria-pressed="false">Captain</button><button data-group="parrot" aria-pressed="false">Parrot</button><button data-group="symbols" aria-pressed="false">Symbols</button><button data-group="items" aria-pressed="false">Items & scenery</button></nav>
+<nav><button id="play-all" class="primary">Play visible clips</button><button id="pause-all">Pause all</button><label>Background <select id="background"><option value="dark">Ocean</option><option value="check">Checkerboard</option><option value="light">Parchment</option></select></label><label>Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></nav>
+<small id="status" role="status">Loading clips…</small></header>
+<main><div id="cards"></div></main><footer>Imagegen artwork · PNG sources and WebP strips · Timing and source rectangles in manifest.json</footer>
+<script src="manifest.js"></script>
+<script>
+const manifest=window.ONE_LOCK_ANIMATIONS;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const cards=[];let raf=0,last=0,speed=1,filter='all';
+function render(c){const ctx=c.canvas.getContext('2d');ctx.clearRect(0,0,c.canvas.width,c.canvas.height);if(c.ready)ctx.drawImage(c.img,c.frame*c.clip.frameWidth,0,c.clip.frameWidth,c.clip.frameHeight,0,0,c.canvas.width,c.canvas.height);c.slider.value=c.frame;c.count.textContent=`Frame ${c.frame+1} / 6`;c.play.textContent=c.playing?'Pause':'Play';}
+function start(c){if(!c.ready)return;if(reduced.matches){c.frame=c.clip.reducedMotionFrame;c.playing=false;render(c);return;}c.frame=0;c.elapsed=0;c.playing=true;render(c);wake();}
+function wake(){if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick);}}
+function tick(now){raf=0;const dt=Math.min(100,now-last)*speed;last=now;for(const c of cards){if(!c.playing||!c.visible||c.article.hidden)continue;c.elapsed+=dt;while(c.elapsed>=c.clip.durationsMs[c.frame]){c.elapsed-=c.clip.durationsMs[c.frame];if(c.frame===5){if(c.clip.loop)c.frame=0;else{c.playing=false;break;}}else c.frame++;}render(c);}if(cards.some(c=>c.playing&&c.visible&&!c.article.hidden)&&!document.hidden)raf=requestAnimationFrame(tick);}
+const observer=new IntersectionObserver(entries=>{for(const e of entries){const c=cards.find(c=>c.article===e.target);if(c)c.visible=e.isIntersecting;}wake();});
+let loaded=0,failed=0;
+for(const clip of manifest.clips){
+ const article=document.createElement('article');article.className='card';
+ const title=document.createElement('h2');title.textContent=clip.id;
+ const stage=document.createElement('div');stage.className='stage';
+ const canvas=document.createElement('canvas');canvas.width=clip.frameWidth;canvas.height=clip.frameHeight;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`${clip.id} animation`);stage.append(canvas);
+ const controls=document.createElement('div');controls.className='controls';
+ const play=document.createElement('button');play.textContent='Play';
+ const count=document.createElement('small');count.textContent='Frame 1 / 6';
+ const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=5;slider.step=1;slider.value=0;slider.setAttribute('aria-label',`${clip.id} frame`);
+ controls.append(play,count,slider);
+ const meta=document.createElement('div');meta.className='meta';
+ meta.append(`${clip.loop?'Loop':'One-shot'} · ${clip.durationsMs.reduce((a,b)=>a+b,0)} ms${clip.compositeChest?' · Chest included':''} · `);
+ const link=document.createElement('a');link.href=clip.file;link.textContent='Sprite strip';link.download='';meta.append(link);
+ article.append(title,stage,controls,meta);document.querySelector('#cards').append(article);
+ const c={clip,article,canvas,play,count,slider,img:new Image(),frame:0,elapsed:0,playing:false,visible:false,ready:false};cards.push(c);observer.observe(article);
+ play.onclick=()=>{if(c.playing){c.playing=false;render(c);}else start(c);};
+ slider.oninput=()=>{c.playing=false;c.frame=Number(slider.value);render(c);};
+ c.img.onload=()=>{c.ready=true;loaded++;render(c);status();};c.img.onerror=()=>{failed++;status();};c.img.src=clip.file;
+}
+function status(){document.querySelector('#status').textContent=`${loaded} / ${cards.length} clips loaded${failed?` · ${failed} failed`:''}${reduced.matches?' · Reduced motion: play selects a still pose':''}`;}
+document.querySelector('#groups').onclick=e=>{const b=e.target.closest('[data-group]');if(!b)return;filter=b.dataset.group;document.querySelectorAll('[data-group]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));for(const c of cards){c.article.hidden=filter!=='all'&&c.clip.group!==filter;if(c.article.hidden)c.playing=false;render(c);}wake();};
+document.querySelector('#play-all').onclick=()=>cards.filter(c=>!c.article.hidden&&c.visible).forEach(start);
+document.querySelector('#pause-all').onclick=()=>cards.forEach(c=>{c.playing=false;render(c);});
+document.querySelector('#background').onchange=e=>document.body.className=e.target.value;
+document.querySelector('#speed').onchange=e=>speed=Number(e.target.value);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else wake();});
+reduced.addEventListener('change',()=>{if(reduced.matches)cards.forEach(c=>{c.playing=false;c.frame=c.clip.reducedMotionFrame;render(c);});status();});
+</script></html>

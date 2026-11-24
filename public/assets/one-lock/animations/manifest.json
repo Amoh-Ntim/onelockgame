@@ -1,0 +1,4094 @@
+{
+  "version": 1,
+  "generator": "built-in image_gen",
+  "frameCount": 342,
+  "clips": [
+    {
+      "id": "captain.laugh",
+      "name": "laugh",
+      "group": "captain",
+      "file": "clips/captain.laugh.webp",
+      "source": "captain-reactions-a.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        150,
+        120,
+        200,
+        160,
+        180,
+        250
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.wag",
+      "name": "wag",
+      "group": "captain",
+      "file": "clips/captain.wag.webp",
+      "source": "captain-reactions-a.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        140,
+        140,
+        150,
+        150,
+        150,
+        250
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.nod",
+      "name": "nod",
+      "group": "captain",
+      "file": "clips/captain.nod.webp",
+      "source": "captain-reactions-a.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.gulp",
+      "name": "gulp",
+      "group": "captain",
+      "file": "clips/captain.gulp.webp",
+      "source": "captain-reactions-b.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.spit",
+      "name": "spit",
+      "group": "captain",
+      "file": "clips/captain.spit.webp",
+      "source": "captain-reactions-b.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        240,
+        160,
+        120,
+        220,
+        300
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.gasp",
+      "name": "gasp",
+      "group": "captain",
+      "file": "clips/captain.gasp.webp",
+      "source": "captain-reactions-b.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.defeat",
+      "name": "defeat",
+      "group": "captain",
+      "file": "clips/captain.defeat.webp",
+      "source": "captain-reactions-c.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        200,
+        180,
+        180,
+        180,
+        220,
+        500
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.tip",
+      "name": "tip",
+      "group": "captain",
+      "file": "clips/captain.tip.webp",
+      "source": "captain-reactions-c.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        150,
+        150,
+        220,
+        300,
+        160,
+        250
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.toss",
+      "name": "toss",
+      "group": "captain",
+      "file": "clips/captain.toss.webp",
+      "source": "captain-reactions-c.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        180,
+        100,
+        100,
+        160,
+        250
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.jig",
+      "name": "jig",
+      "group": "captain",
+      "file": "clips/captain.jig.webp",
+      "source": "captain-reactions-d.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.bye",
+      "name": "bye",
+      "group": "captain",
+      "file": "clips/captain.bye.webp",
+      "source": "captain-reactions-d.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.salute",
+      "name": "salute",
+      "group": "captain",
+      "file": "clips/captain.salute.webp",
+      "source": "captain-reactions-d.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.smug",
+      "name": "smug",
+      "group": "captain",
+      "file": "clips/captain.smug.webp",
+      "source": "captain-moods-a.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        1300,
+        500,
+        100,
+        180,
+        600,
+        900
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.alert",
+      "name": "alert",
+      "group": "captain",
+      "file": "clips/captain.alert.webp",
+      "source": "captain-moods-a.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.nervous",
+      "name": "nervous",
+      "group": "captain",
+      "file": "clips/captain.nervous.webp",
+      "source": "captain-moods-a.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.sweating",
+      "name": "sweating",
+      "group": "captain",
+      "file": "clips/captain.sweating.webp",
+      "source": "captain-moods-b.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.panicking",
+      "name": "panicking",
+      "group": "captain",
+      "file": "clips/captain.panicking.webp",
+      "source": "captain-moods-b.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.sigh",
+      "name": "sigh",
+      "group": "captain",
+      "file": "clips/captain.sigh.webp",
+      "source": "captain-moods-b.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.yawn",
+      "name": "yawn",
+      "group": "captain",
+      "file": "clips/captain.yawn.webp",
+      "source": "captain-idles-cutout.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.polish-ring",
+      "name": "polish-ring",
+      "group": "captain",
+      "file": "clips/captain.polish-ring.webp",
+      "source": "captain-idles-cutout.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.count-coins",
+      "name": "count-coins",
+      "group": "captain",
+      "file": "clips/captain.count-coins.webp",
+      "source": "captain-idles-cutout.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.pat-chest",
+      "name": "pat-chest",
+      "group": "captain",
+      "file": "clips/captain.pat-chest.webp",
+      "source": "captain-chest-actions.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": true
+    },
+    {
+      "id": "captain.hug-chest",
+      "name": "hug-chest",
+      "group": "captain",
+      "file": "clips/captain.hug-chest.webp",
+      "source": "captain-chest-actions.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": true
+    },
+    {
+      "id": "captain.sit-chest",
+      "name": "sit-chest",
+      "group": "captain",
+      "file": "clips/captain.sit-chest.webp",
+      "source": "captain-chest-actions.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": true
+    },
+    {
+      "id": "captain.focus",
+      "name": "focus",
+      "group": "captain",
+      "file": "clips/captain.focus.webp",
+      "source": "captain-attention.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "captain.drum-fingers",
+      "name": "drum-fingers",
+      "group": "captain",
+      "file": "clips/captain.drum-fingers.webp",
+      "source": "captain-attention.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": true
+    },
+    {
+      "id": "captain.blink",
+      "name": "blink",
+      "group": "captain",
+      "file": "clips/captain.blink.webp",
+      "source": "captain-attention.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        1800,
+        90,
+        100,
+        90,
+        600,
+        600
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.perched",
+      "name": "perched",
+      "group": "parrot",
+      "file": "clips/parrot.perched.webp",
+      "source": "parrot-actions-a.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        1100,
+        450,
+        100,
+        100,
+        180,
+        600
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.squawk",
+      "name": "squawk",
+      "group": "parrot",
+      "file": "clips/parrot.squawk.webp",
+      "source": "parrot-actions-a.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.side-eye",
+      "name": "side-eye",
+      "group": "parrot",
+      "file": "clips/parrot.side-eye.webp",
+      "source": "parrot-actions-a.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.startled",
+      "name": "startled",
+      "group": "parrot",
+      "file": "clips/parrot.startled.webp",
+      "source": "parrot-actions-b.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.preening",
+      "name": "preening",
+      "group": "parrot",
+      "file": "clips/parrot.preening.webp",
+      "source": "parrot-actions-b.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.falling",
+      "name": "falling",
+      "group": "parrot",
+      "file": "clips/parrot.falling.webp",
+      "source": "parrot-actions-b.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.medal-flight",
+      "name": "medal-flight",
+      "group": "parrot",
+      "file": "clips/parrot.medal-flight.webp",
+      "source": "parrot-actions-c.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.cackle",
+      "name": "cackle",
+      "group": "parrot",
+      "file": "clips/parrot.cackle.webp",
+      "source": "parrot-actions-c.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "parrot.landing",
+      "name": "landing",
+      "group": "parrot",
+      "file": "clips/parrot.landing.webp",
+      "source": "parrot-actions-c.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.skull",
+      "name": "skull",
+      "group": "symbols",
+      "file": "clips/symbols.skull.webp",
+      "source": "symbols-a.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          256,
+          256
+        ],
+        [
+          256,
+          0,
+          256,
+          256
+        ],
+        [
+          512,
+          0,
+          256,
+          256
+        ],
+        [
+          768,
+          0,
+          256,
+          256
+        ],
+        [
+          1024,
+          0,
+          256,
+          256
+        ],
+        [
+          1280,
+          0,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.anchor",
+      "name": "anchor",
+      "group": "symbols",
+      "file": "clips/symbols.anchor.webp",
+      "source": "symbols-a.png",
+      "sourceRects": [
+        [
+          0,
+          256,
+          256,
+          256
+        ],
+        [
+          256,
+          256,
+          256,
+          256
+        ],
+        [
+          512,
+          256,
+          256,
+          256
+        ],
+        [
+          768,
+          256,
+          256,
+          256
+        ],
+        [
+          1024,
+          256,
+          256,
+          256
+        ],
+        [
+          1280,
+          256,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.compass",
+      "name": "compass",
+      "group": "symbols",
+      "file": "clips/symbols.compass.webp",
+      "source": "symbols-a.png",
+      "sourceRects": [
+        [
+          0,
+          512,
+          256,
+          256
+        ],
+        [
+          256,
+          512,
+          256,
+          256
+        ],
+        [
+          512,
+          512,
+          256,
+          256
+        ],
+        [
+          768,
+          512,
+          256,
+          256
+        ],
+        [
+          1024,
+          512,
+          256,
+          256
+        ],
+        [
+          1280,
+          512,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.cutlass",
+      "name": "cutlass",
+      "group": "symbols",
+      "file": "clips/symbols.cutlass.webp",
+      "source": "symbols-a.png",
+      "sourceRects": [
+        [
+          0,
+          768,
+          256,
+          256
+        ],
+        [
+          256,
+          768,
+          256,
+          256
+        ],
+        [
+          512,
+          768,
+          256,
+          256
+        ],
+        [
+          768,
+          768,
+          256,
+          256
+        ],
+        [
+          1024,
+          768,
+          256,
+          256
+        ],
+        [
+          1280,
+          768,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.parrot-symbol",
+      "name": "parrot-symbol",
+      "group": "symbols",
+      "file": "clips/symbols.parrot-symbol.webp",
+      "source": "symbols-b.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          256,
+          256
+        ],
+        [
+          256,
+          0,
+          256,
+          256
+        ],
+        [
+          512,
+          0,
+          256,
+          256
+        ],
+        [
+          768,
+          0,
+          256,
+          256
+        ],
+        [
+          1024,
+          0,
+          256,
+          256
+        ],
+        [
+          1280,
+          0,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.gem",
+      "name": "gem",
+      "group": "symbols",
+      "file": "clips/symbols.gem.webp",
+      "source": "symbols-b.png",
+      "sourceRects": [
+        [
+          0,
+          256,
+          256,
+          256
+        ],
+        [
+          256,
+          256,
+          256,
+          256
+        ],
+        [
+          512,
+          256,
+          256,
+          256
+        ],
+        [
+          768,
+          256,
+          256,
+          256
+        ],
+        [
+          1024,
+          256,
+          256,
+          256
+        ],
+        [
+          1280,
+          256,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.doubloon",
+      "name": "doubloon",
+      "group": "symbols",
+      "file": "clips/symbols.doubloon.webp",
+      "source": "symbols-b.png",
+      "sourceRects": [
+        [
+          0,
+          512,
+          256,
+          256
+        ],
+        [
+          256,
+          512,
+          256,
+          256
+        ],
+        [
+          512,
+          512,
+          256,
+          256
+        ],
+        [
+          768,
+          512,
+          256,
+          256
+        ],
+        [
+          1024,
+          512,
+          256,
+          256
+        ],
+        [
+          1280,
+          512,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "symbols.map",
+      "name": "map",
+      "group": "symbols",
+      "file": "clips/symbols.map.webp",
+      "source": "symbols-b.png",
+      "sourceRects": [
+        [
+          0,
+          768,
+          256,
+          256
+        ],
+        [
+          256,
+          768,
+          256,
+          256
+        ],
+        [
+          512,
+          768,
+          256,
+          256
+        ],
+        [
+          768,
+          768,
+          256,
+          256
+        ],
+        [
+          1024,
+          768,
+          256,
+          256
+        ],
+        [
+          1280,
+          768,
+          256,
+          256
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        180,
+        180,
+        180,
+        180,
+        500
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "items.chest-open",
+      "name": "chest-open",
+      "group": "items",
+      "file": "clips/items.chest-open.webp",
+      "source": "chest-actions.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        160,
+        180,
+        100,
+        100,
+        120,
+        450
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    },
+    {
+      "id": "items.chest-slam",
+      "name": "chest-slam",
+      "group": "items",
+      "file": "clips/items.chest-slam.webp",
+      "source": "chest-actions.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        100,
+        80,
+        80,
+        100,
+        350
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    },
+    {
+      "id": "items.chest-charge",
+      "name": "chest-charge",
+      "group": "items",
+      "file": "clips/items.chest-charge.webp",
+      "source": "chest-actions.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "items.unlock",
+      "name": "unlock",
+      "group": "items",
+      "file": "clips/items.unlock.webp",
+      "source": "lock-actions.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    },
+    {
+      "id": "items.pin-click",
+      "name": "pin-click",
+      "group": "items",
+      "file": "clips/items.pin-click.webp",
+      "source": "lock-actions.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        100,
+        70,
+        70,
+        70,
+        100,
+        250
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    },
+    {
+      "id": "items.banner-unfurl",
+      "name": "banner-unfurl",
+      "group": "items",
+      "file": "clips/items.banner-unfurl.webp",
+      "source": "lock-actions.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        100,
+        90,
+        90,
+        90,
+        120,
+        350
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    },
+    {
+      "id": "items.coin-spin",
+      "name": "coin-spin",
+      "group": "items",
+      "file": "clips/items.coin-spin.webp",
+      "source": "treasure-effects.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "items.sparkle",
+      "name": "sparkle",
+      "group": "items",
+      "file": "clips/items.sparkle.webp",
+      "source": "treasure-effects.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 3,
+      "compositeChest": false
+    },
+    {
+      "id": "items.medal-drop",
+      "name": "medal-drop",
+      "group": "items",
+      "file": "clips/items.medal-drop.webp",
+      "source": "treasure-effects.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": false,
+      "finish": "return-to-idle",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "items.waves",
+      "name": "waves",
+      "group": "items",
+      "file": "clips/items.waves.webp",
+      "source": "ambient-actions-cutout.png",
+      "sourceRects": [
+        [
+          0,
+          0,
+          296,
+          296
+        ],
+        [
+          296,
+          0,
+          295,
+          296
+        ],
+        [
+          591,
+          0,
+          296,
+          296
+        ],
+        [
+          887,
+          0,
+          296,
+          296
+        ],
+        [
+          1183,
+          0,
+          295,
+          296
+        ],
+        [
+          1478,
+          0,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "items.lantern",
+      "name": "lantern",
+      "group": "items",
+      "file": "clips/items.lantern.webp",
+      "source": "ambient-actions-cutout.png",
+      "sourceRects": [
+        [
+          0,
+          296,
+          296,
+          295
+        ],
+        [
+          296,
+          296,
+          295,
+          295
+        ],
+        [
+          591,
+          296,
+          296,
+          295
+        ],
+        [
+          887,
+          296,
+          296,
+          295
+        ],
+        [
+          1183,
+          296,
+          295,
+          295
+        ],
+        [
+          1478,
+          296,
+          296,
+          295
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        160,
+        160,
+        180,
+        180,
+        280
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "items.gull-flight",
+      "name": "gull-flight",
+      "group": "items",
+      "file": "clips/items.gull-flight.webp",
+      "source": "ambient-actions-cutout.png",
+      "sourceRects": [
+        [
+          0,
+          591,
+          296,
+          296
+        ],
+        [
+          296,
+          591,
+          295,
+          296
+        ],
+        [
+          591,
+          591,
+          296,
+          296
+        ],
+        [
+          887,
+          591,
+          296,
+          296
+        ],
+        [
+          1183,
+          591,
+          295,
+          296
+        ],
+        [
+          1478,
+          591,
+          296,
+          296
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        120,
+        100,
+        100,
+        120,
+        100,
+        100
+      ],
+      "loop": true,
+      "finish": "loop",
+      "reducedMotionFrame": 0,
+      "compositeChest": false
+    },
+    {
+      "id": "items.storm",
+      "name": "storm",
+      "group": "items",
+      "file": "clips/items.storm.webp",
+      "source": "weather-actions.png",
+      "sourceRects": [
+        [
+          0,
+          200,
+          362,
+          300
+        ],
+        [
+          362,
+          200,
+          362,
+          300
+        ],
+        [
+          724,
+          200,
+          362,
+          300
+        ],
+        [
+          1086,
+          200,
+          362,
+          300
+        ],
+        [
+          1448,
+          200,
+          362,
+          300
+        ],
+        [
+          1810,
+          200,
+          362,
+          300
+        ]
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 320,
+      "frameHeight": 280,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        350,
+        350,
+        350,
+        350,
+        350,
+        350
+      ],
+      "loop": false,
+      "finish": "hold-last",
+      "reducedMotionFrame": 5,
+      "compositeChest": false
+    }
+  ],
+  "sheets": [
+    {
+      "id": "captain-reactions-a",
+      "file": "captain-reactions-a.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-reactions-b",
+      "file": "captain-reactions-b.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-reactions-c",
+      "file": "captain-reactions-c.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-reactions-d",
+      "file": "captain-reactions-d.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-moods-a",
+      "file": "captain-moods-a.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-moods-b",
+      "file": "captain-moods-b.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-idles",
+      "file": "captain-idles-cutout.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-chest-actions",
+      "file": "captain-chest-actions.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "captain-attention",
+      "file": "captain-attention.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "parrot-actions-a",
+      "file": "parrot-actions-a.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "parrot-actions-b",
+      "file": "parrot-actions-b.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "parrot-actions-c",
+      "file": "parrot-actions-c.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "symbols-a",
+      "file": "symbols-a.png",
+      "width": 1536,
+      "height": 1024,
+      "columns": 6,
+      "rows": 4
+    },
+    {
+      "id": "symbols-b",
+      "file": "symbols-b.png",
+      "width": 1536,
+      "height": 1024,
+      "columns": 6,
+      "rows": 4
+    },
+    {
+      "id": "chest-actions",
+      "file": "chest-actions.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "lock-actions",
+      "file": "lock-actions.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "treasure-effects",
+      "file": "treasure-effects.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "ambient-actions",
+      "file": "ambient-actions-cutout.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 6,
+      "rows": 3
+    },
+    {
+      "id": "weather-actions",
+      "file": "weather-actions.png",
+      "width": 2172,
+      "height": 724,
+      "columns": 6,
+      "rows": 1
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "generator": "built-in image_gen",
+  "format": "RGBA PNG",
+  "status": "Raster key poses and supporting art; not a layered rig or finished animation.",
+  "sheets": [
+    {
+      "file": "captain-tension.png",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "frames": [
+        {
+          "name": "smug",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "alert",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "nervous",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "sweating",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "panicking",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "idle-blink",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "chest-states.png",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "frames": [
+        {
+          "name": "closed",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "charged",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "opening-early",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "opening-mid",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "open",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "open-glow",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pirate-symbols.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "name": "skull",
+          "rect": [
+            0,
+            0,
+            444,
+            444
+          ]
+        },
+        {
+          "name": "anchor",
+          "rect": [
+            444,
+            0,
+            443,
+            444
+          ]
+        },
+        {
+          "name": "compass",
+          "rect": [
+            887,
+            0,
+            443,
+            444
+          ]
+        },
+        {
+          "name": "cutlass",
+          "rect": [
+            1330,
+            0,
+            444,
+            444
+          ]
+        },
+        {
+          "name": "parrot",
+          "rect": [
+            0,
+            444,
+            444,
+            443
+          ]
+        },
+        {
+          "name": "gem",
+          "rect": [
+            444,
+            444,
+            443,
+            443
+          ]
+        },
+        {
+          "name": "doubloon",
+          "rect": [
+            887,
+            444,
+            443,
+            443
+          ]
+        },
+        {
+          "name": "map",
+          "rect": [
+            1330,
+            444,
+            444,
+            443
+          ]
+        }
+      ]
+    },
+    {
+      "file": "captain-reactions.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        {
+          "name": "wasted-laugh",
+          "rect": [
+            0,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "weak-wag",
+          "rect": [
+            362,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "decent-nod",
+          "rect": [
+            724,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "strong-gulp",
+          "rect": [
+            1086,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "key-clue-spit",
+          "rect": [
+            0,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "tumbler-gasp",
+          "rect": [
+            362,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "defeat",
+          "rect": [
+            724,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "hat-tip",
+          "rect": [
+            1086,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-toss",
+          "rect": [
+            0,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "victory-jig",
+          "rect": [
+            362,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "goodbye",
+          "rect": [
+            724,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "salute",
+          "rect": [
+            1086,
+            724,
+            362,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "file": "parrot-effects.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        {
+          "name": "perched",
+          "rect": [
+            0,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "squawk",
+          "rect": [
+            362,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "side-eye",
+          "rect": [
+            724,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "startled",
+          "rect": [
+            1086,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "preening",
+          "rect": [
+            0,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "falling",
+          "rect": [
+            362,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "medal-flight",
+          "rect": [
+            724,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "medal",
+          "rect": [
+            1086,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-front",
+          "rect": [
+            0,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-angle",
+          "rect": [
+            362,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-edge",
+          "rect": [
+            724,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "sparkle",
+          "rect": [
+            1086,
+            724,
+            362,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ambient-lock.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        {
+          "name": "wave-a",
+          "rect": [
+            0,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "wave-b",
+          "rect": [
+            362,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "fair-cloud",
+          "rect": [
+            724,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "storm-cloud",
+          "rect": [
+            1086,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "gull-up",
+          "rect": [
+            0,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "gull-down",
+          "rect": [
+            362,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lantern-off",
+          "rect": [
+            724,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lantern-on",
+          "rect": [
+            1086,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lock-closed",
+          "rect": [
+            0,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lock-open",
+          "rect": [
+            362,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "tumbler-pin",
+          "rect": [
+            724,
+            724,
+            261,
+            362
+          ]
+        },
+        {
+          "name": "banner",
+          "rect": [
+            985,
+            724,
+            463,
+            362
+          ]
+        }
+      ]
+    }
+  ]
+}

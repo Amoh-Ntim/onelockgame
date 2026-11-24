@@ -1,0 +1,87 @@
+ONE LOCK — ANIMATION SPRITES
+
+Open preview.html directly in a browser. All files are local; no server or
+installation is needed. Select a group, play clips, scrub individual frames,
+change the background, or slow playback to inspect the motion.
+
+DELIVERABLES
+19 selected imagegen PNG sheets, each with six chronological frames per row.
+57 individual WebP strips in clips/, six frames per strip (342 frames total).
+manifest.json: file paths, dimensions, timing, looping, source rectangles,
+reduced-motion frame and whether a clip includes the chest.
+manifest.js: the same data for the standalone local preview.
+prompts.json and cleanup-prompts.json: exact built-in imagegen prompts.
+The original pale-background captain-idles.png and ambient-actions.png are
+retained as source iterations. Use their -cutout.png versions, as the manifest
+does. The WebP exports use the corrected versions.
+
+CHARACTER COVERAGE
+Captain: laugh, wag, nod, gulp, spit, gasp, defeat, tip, toss, jig, bye, salute;
+smug, alert, nervous, sweating, panicking, sigh; yawn, polish-ring, count-coins;
+pat-chest, hug-chest, sit-chest; focus, drum-fingers, blink.
+Parrot: perched, squawk, side-eye, startled, preening, falling, medal-flight,
+cackle, landing.
+
+ITEM COVERAGE
+Eight symbols: skull, anchor, compass, cutlass, parrot-symbol, gem, doubloon, map.
+Chest: chest-open, chest-slam, chest-charge.
+Locks/results: unlock, pin-click, banner-unfurl.
+Effects: coin-spin, sparkle, medal-drop.
+Ambient: waves, lantern, gull-flight, storm.
+
+PLAYBACK
+Each WebP is a horizontal sprite strip, NOT an automatically animated WebP.
+For frame i, use source rectangle:
+  x = i * frameWidth, y = 0, width = frameWidth, height = frameHeight.
+Display each frame for durationsMs[i]. Play all six, then obey finish:
+  loop: repeat; hold-last: keep frame 5; return-to-idle: transition to mood.
+The preview keeps the last frame of one-shots visible for inspection.
+Keep a constant destination rectangle throughout the clip. Do not trim or
+independently resize individual frames; that would introduce extra jitter.
+
+CURRENT GAME MAPPING
+captainDirector reactions map to captain.<name> directly (laugh, wag, etc.).
+Mood names map to captain.smug / alert / nervous / sweating / panicking.
+ParrotPose names map to parrot.<name> directly.
+Chest cracked: items.chest-open with captain.defeat, then captain.tip and
+captain.toss; spawn items.coin-spin and items.sparkle separately.
+Tumbler cracked: captain.gasp, items.unlock, then items.chest-slam if desired.
+Streak: captain.salute, parrot.medal-flight, items.medal-drop.
+Lock held: captain.jig, then captain.count-coins.
+
+IMPORTANT COMPOSITING NOTES
+pat-chest, hug-chest, sit-chest and drum-fingers include their own illustrated
+chest. Hide the standalone chest during these clips. The generated prop design
+and its scale differ from the standalone chest, so these are optional composite
+variants and need a deliberate transition. Other captain clips have no chest.
+The flying/parrot-falling sequences contain motion within their fixed cell;
+translate the container separately to move across the stage.
+The coin toss has a few coins drawn into the frames; delay extra particles
+until the release frame to avoid showing them during anticipation.
+Banner center is blank; draw the winner name as HTML after it opens.
+The weather clip is a progression: choose its frame from tension, rather than
+looping clear-to-storm continuously. The final lightning frame is optional.
+The wave strips are not guaranteed to tile seamlessly.
+
+PERFORMANCE / ACCESSIBILITY
+Lazy-load only clips required by the current scene. Avoid shipping source PNGs.
+Pause offscreen/hidden playback. For reduced motion show reducedMotionFrame,
+retain expressions, and suppress shaking, coin showers and weather flashes.
+The preview follows reduced motion and pauses offscreen animation.
+UI counter rolls, symbol-slot travel, board entry and feedback-peg pop remain
+code-driven transitions; these do not need additional painted sprite frames.
+
+INTEGRATION STATUS AND LIMITS
+This pack is generated artwork plus playback metadata, not a Rive rig.
+The current site has NOT been switched to these clips. Existing atlases and
+animation code remain intact. Vite currently has publicDir:false, so import
+selected strips from the client assets directory when integrating them.
+Six drawn frames give stylized stepped motion. They do not provide 60 distinct
+poses per second, continuous skeletal blending, or layered face/arm control.
+Imagegen can introduce small outline, scale and anatomy changes between frames.
+Review the preview at the final display size before wiring production events.
+Transparency is preserved; some generated edges have faint colored halos.
+
+REBUILD
+From the project root: node tools/package-animation-sprites.mjs
+This only crops, scales and packages the generated art; it does not redraw it.

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "captain-reactions-a",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "laugh",
+      "wag",
+      "nod"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Belly laugh: anticipatory grin, head tips back, belly laugh, slap knee, chuckle, recover upright.\nROW 2: Finger wag: relaxed, lift finger, wag left, wag right, amused smirk, lower hand.\nROW 3: Slow nod: thoughtful neutral, eyebrow raises, chin lowers, eyes narrow, chin rises, settles."
+  },
+  {
+    "id": "captain-reactions-b",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "gulp",
+      "spit",
+      "gasp"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Gulp: notices clue, eyes widen, hand to throat, swallows, glances down at chest, recovers nervous.\nROW 2: Spit-take: holds small brass cup, takes sip, eyes bulge, spits short spray, stares shocked, lowers cup.\nROW 3: Tumbler gasp and point: relaxed, sharp inhale, hands lift, startled gasp, points toward next lock offscreen, holds point."
+  },
+  {
+    "id": "captain-reactions-c",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "defeat",
+      "tip",
+      "toss"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Despair: stunned, shoulders slump, removes hat, brings hat to face, hides face behind hat, slumps further.\nROW 2: Respectful hat tip: hat on head, reaches brim, lifts brim, bows warmly, replaces hat, relaxed respectful smile.\nROW 3: Throw coins: handful near waist, arm draws back, swings forward, releases coins, follows through, empty hand settles."
+  },
+  {
+    "id": "captain-reactions-d",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "jig",
+      "bye",
+      "salute"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Victory jig loop: feet planted, left knee lifts, left foot lands, right knee lifts, right foot lands, returns planted.\nROW 2: Goodbye wave: hand down, raises hand, waves left, waves right, waves left, lowers hand.\nROW 3: Salute: relaxed, lifts right hand, touches brim, holds proud salute, lowers hand, relaxed."
+  },
+  {
+    "id": "captain-moods-a",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "smug",
+      "alert",
+      "nervous"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Smug breathing blink loop: arms folded half lidded smirk, inhale, lids close, lids open, exhale, returns start.\nROW 2: Alert beard stroke loop: attentive, hand rises to beard, strokes down beard, eyes glance sideways, hand settles, returns start.\nROW 3: Nervous collar tug loop: tense, reaches collar, pulls collar away, worried glance, releases collar, returns start."
+  },
+  {
+    "id": "captain-moods-b",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "sweating",
+      "panicking",
+      "sigh"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Wipe brow loop: forced grin sweat bead, removes hat, wipes brow with sleeve, exhales, replaces hat, forced grin.\nROW 2: Nail biting loop: wide eyes, hands near mouth, bites nails, darts eyes left, darts eyes right, returns start.\nROW 3: Idle sigh breathing: calm, inhale chest rises, shoulders lift, long exhale shoulders drop, eyes briefly close, calm."
+  },
+  {
+    "id": "captain-idles",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "yawn",
+      "polish-ring",
+      "count-coins"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Yawn: relaxed, eyelids droop, hand covers mouth, broad yawn, mouth closes, hand lowers.\nROW 2: Polish gold ring: examines ring, lifts cloth, rubs ring, rubs again, admires shine, lowers hands.\nROW 3: Count coins: holds stack in left palm, right hand picks coin, inspects coin, transfers coin, satisfied smile, returns start."
+  },
+  {
+    "id": "captain-chest-actions",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "pat-chest",
+      "hug-chest",
+      "sit-chest"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Captain beside matching walnut brass teal chest: hand lifts, reaches lid, palm touches lid, pats twice through two different frames, hand withdraws.\nROW 2: Captain beside same chest: anxious reaches out, leans forward, wraps both arms around chest, squeezes protectively, looks at viewer, holds hug.\nROW 3: Captain beside same closed chest: glances alarmed, braces hands on lid, lifts onto chest, sits, leans forward anxiously, settles sitting."
+  },
+  {
+    "id": "captain-attention",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/captain-reactions.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "focus",
+      "drum-fingers",
+      "blink"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. Captain Kojo: warm dignified adult Black man, dark brown skin, short black beard, navy gold-trim tricorn, teal long coat with small geometric patterned lining, cream shirt, red sash, brown boots. Full body in every frame. No parrot. No chest unless explicitly needed by row action.\nROW 1: Eye and head tracking loop: facing viewer, eyes left, head turns slightly left, eyes right, head turns slightly right, faces viewer.\nROW 2: Captain with matching closed chest: rests hand on lid, index finger lifts, index taps, middle finger lifts, middle taps, hand rests.\nROW 3: Neutral standing blink loop: eyes open, half shut, closed, half open, open, open with small breath."
+  },
+  {
+    "id": "parrot-actions-a",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/parrot-effects.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "perched",
+      "squawk",
+      "side-eye"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Perched breathing blink loop: upright, inhale, eyes half shut, eyes closed, eyes reopen, exhale.\nROW 2: Squawk: beak closed, opens a little, opens wide, chest lifts, beak closing, closed.\nROW 3: Side-eye: forward, eyes shift left, head tilts, half lidded stare, head straightens, forward."
+  },
+  {
+    "id": "parrot-actions-b",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/parrot-effects.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "startled",
+      "preening",
+      "falling"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Startled: perched, eyes widen, wings lift halfway, wings fully spread, wings halfway down, perched.\nROW 2: Preening: perched, turns head into wing, combs feathers with beak, smooths feathers, head lifts, perched.\nROW 3: Comic tumble: loses balance, leans back, rotates sideways, upside down, rotates through other side, flaps upright in midair."
+  },
+  {
+    "id": "parrot-actions-c",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/parrot-effects.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "medal-flight",
+      "cackle",
+      "landing"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Fly with gold medal in beak: wings raised, half down, fully down, half up, raised, half down; medal swings slightly.\nROW 2: Laughing cackle: mischievous grin, head back beak opens, body bobs, head forward laughing, beak closes, grin.\nROW 3: Landing on small branch: wings raised feet forward, descends, feet touch branch, wings absorb landing, wings fold, perched."
+  },
+  {
+    "id": "symbols-a",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/pirate-symbols.png",
+    "columns": 6,
+    "rows": 4,
+    "clips": [
+      "skull",
+      "anchor",
+      "compass",
+      "cutlass"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 4 ROWS, 24 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Ivory pirate skull red bandana: jaw closed, opens slightly, opens fully in cheeky laugh, half closes, closes, returns neutral.\nROW 2: Iron anchor with rope gentle sway: centered, tilts left 5 degrees, centered, tilts right 5 degrees, centered, centered.\nROW 3: Brass compass red needle: needle north, northeast, east, northeast, north, north; housing perfectly fixed.\nROW 4: Crossed steel cutlasses: still, gleam begins on left blades, gleam crosses middle, gleam reaches tips, gleam fades, still."
+  },
+  {
+    "id": "symbols-b",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/pirate-symbols.png",
+    "columns": 6,
+    "rows": 4,
+    "clips": [
+      "parrot-symbol",
+      "gem",
+      "doubloon",
+      "map"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 4 ROWS, 24 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Small emerald red-winged parrot icon: wings tucked, wings half lift, wings wide, wings half lower, wings tucked, blink.\nROW 2: Cyan gem sparkle loop: dark facets, left facet glints, top facet bright, right facet glints, glow fades, baseline.\nROW 3: Gold star doubloon rotates about vertical axis: front, angled, edge, reverse angled, reverse face, angled toward edge.\nROW 4: Curled parchment map with red X: curled edges still, top edge lifts, paper gently flexes, bottom edge lifts, settles, still."
+  },
+  {
+    "id": "chest-actions",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/chest-states.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "chest-open",
+      "chest-slam",
+      "chest-charge"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Same walnut brass teal chest OPENING: fully shut, latch releases, lid 20 degrees, lid 45 degrees, lid 80 degrees, fully open revealing SAME gold contents present throughout.\nROW 2: Same chest SLAMMING: fully open with gold, lid 80 degrees, lid 45 degrees, lid 20 degrees, lid hits shut, settles shut.\nROW 3: Same closed chest charging loop: unlit lock, faint gold keyhole, brighter keyhole, strongest contained gold light, dimmer, unlit."
+  },
+  {
+    "id": "lock-actions",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/ambient-lock.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "unlock",
+      "pin-click",
+      "banner-unfurl"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Brass round padlock: locked, keyhole glints, shackle rises slightly, rises fully, rotates open, rests open.\nROW 2: Brass tumbler pin: low, rising slightly, halfway up, near top, clicks into high stop, settles high.\nROW 3: Oxblood banner gold trim blank center: tightly rolled vertical cloth, quarter unfolds, half unfolds, three quarters, fully unfurled, settles; fixed center."
+  },
+  {
+    "id": "treasure-effects",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/parrot-effects.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "coin-spin",
+      "sparkle",
+      "medal-drop"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Single gold star doubloon spins: front, 60degree angle, edge, reverse angle, reverse face, final angle. Same center and radius.\nROW 2: Golden fourpoint sparkle: tiny glint, grows, half size, peak bright, shrinks, tiny fading glint. Same center.\nROW 3: Gold medal on red ribbon: ribbon taut, medal tilts left, swings center, tilts right, swings center, settles."
+  },
+  {
+    "id": "ambient-actions",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/ambient-lock.png",
+    "columns": 6,
+    "rows": 3,
+    "clips": [
+      "waves",
+      "lantern",
+      "gull-flight"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 3 ROWS, 18 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Short teal ocean wave strip: six consecutive phases of rolling gentle crests; fixed strip dimensions and horizon, no scenery.\nROW 2: Brass lantern fixed in place: six subtle flame flicker poses, dim amber to warm bright to dim; lantern body identical.\nROW 3: Ivory gull flight: wings high, halfway down, level, fully down, level, halfway up. Same body center."
+  },
+  {
+    "id": "weather-actions",
+    "reference": "/Users/samuelamohntim/Desktop/devreddit/public/assets/one-lock/ambient-lock.png",
+    "columns": 6,
+    "rows": 1,
+    "clips": [
+      "storm"
+    ],
+    "prompt": "Use case: stylized-concept. Create a production 2D animation SPRITE SHEET, not a collection of unrelated poses. Reference image is identity/style reference only. Match its character design, colors, costume and clean dark-outlined cel-shaded art. Actual transparent background, no haze or drop shadows. EXACT grid: SIX COLUMNS and 1 ROWS, 6 sprites total. Each ROW is one separate animation; the SIX COLUMNS are chronological frames 1 through 6 of that action. Read each row left to right. Equal cells. No labels, letters, numbers, borders or dividers. Keep every subject fully inside its cell with 12 percent margin. Fixed camera, fixed scale, identical foot baseline and body center within cells across each row. Draw actual changing limbs/expressions/intermediate poses, never six identical duplicates. Preserve anatomy, fingers and object structure. Only the action changes. \nROW 1: Cloud morph: pale fair cloud, slightly grey cloud, medium blue cloud, darker blue, deep blue storm cloud, deep storm with small internal lightning glow. Same silhouette extent."
+  }
+]

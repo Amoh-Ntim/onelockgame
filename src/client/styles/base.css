@@ -1,0 +1,573 @@
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('@fontsource-variable/grenze-gotisch/files/grenze-gotisch-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-800-normal.woff2') format('woff2');
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+/* Colours are taken from the art: navy outlines, chest brass, coat teal, sash oxblood, chart parchment. */
+:root {
+  --ink: #0e1626;
+  --ink-soft: #4b4033;
+  --teal: #12474d;
+  --teal-deep: #0b2f36;
+  --brass: #e3a535;
+  --brass-hi: #ffd67c;
+  --brass-lo: #a86b14;
+  --ox: #9a2233;
+  --ox-deep: #6f1523;
+  --walnut: #3d241c;
+  --walnut-hi: #57352a;
+  --walnut-lo: #28160f;
+  --cream: #fbf0d6;
+  --parch: #f0deb4;
+  --parch-lo: #dcc38d;
+  --display: 'Grenze Gotisch', Georgia, serif;
+  --text: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --line: 2.5px solid var(--ink);
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--walnut-lo);
+  color: var(--cream);
+  font: 500 16px/1.3 var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--brass-hi);
+  outline-offset: 2px;
+}
+
+.sprite {
+  display: block;
+  width: 100%;
+  background-repeat: no-repeat;
+}
+
+.strip {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.strip > i {
+  display: block;
+  width: 600%;
+  height: 100%;
+  background-size: 100% 100%;
+}
+.play-loop {
+  animation: strip-loop 1s steps(6) infinite;
+}
+.play-once {
+  animation: strip-once 1s steps(5) both;
+}
+/* Symbols settle back on their first drawing; a coin left edge-on is hard to read. */
+.symbol > .play-once {
+  animation-fill-mode: backwards;
+}
+.play-idle {
+  animation: strip-idle 5s step-end infinite;
+}
+@keyframes strip-loop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes strip-once {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-83.3333%);
+  }
+}
+@keyframes strip-idle {
+  0% {
+    transform: translateX(0);
+  }
+  70% {
+    transform: translateX(-16.6667%);
+  }
+  74.5% {
+    transform: translateX(-33.3333%);
+  }
+  79% {
+    transform: translateX(-50%);
+  }
+  83.5% {
+    transform: translateX(-66.6667%);
+  }
+  88% {
+    transform: translateX(-83.3333%);
+  }
+  93%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.captain {
+  position: absolute;
+  aspect-ratio: 424 / 334;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.captain.is-ready {
+  opacity: 1;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 4px 18px 6px;
+  border: var(--line);
+  border-radius: 11px;
+  background: linear-gradient(var(--brass-hi), var(--brass) 45%, #cf8f22);
+  color: var(--ink);
+  font: 800 17px/1 var(--text);
+  white-space: nowrap;
+  box-shadow:
+    inset 0 -4px 0 var(--brass-lo),
+    0 2px 0 var(--ink);
+  transition:
+    transform 0.12s var(--out),
+    filter 0.2s;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -2px 0 var(--brass-lo),
+    0 0 0 var(--ink);
+}
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.07);
+  }
+}
+.btn:disabled {
+  background: #6b5a4c;
+  color: #2a1b13;
+  box-shadow:
+    inset 0 -4px 0 #55463a,
+    0 2px 0 var(--ink);
+}
+.btn.ghost {
+  background: var(--teal);
+  color: var(--cream);
+  box-shadow:
+    inset 0 -4px 0 var(--teal-deep),
+    0 2px 0 var(--ink);
+}
+.btn.ghost:disabled {
+  color: #7fa0a0;
+}
+.btn.big {
+  min-height: 52px;
+  padding-inline: 38px;
+  font-size: 21px;
+}
+
+/* ---- Backdrop: shared by the feed preview and the game ---- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+}
+.backdrop > * {
+  position: absolute;
+}
+.sky {
+  inset: 0;
+}
+.sky-calm {
+  background: linear-gradient(#2c8a92 0%, #7fc0ae 30%, #f4d493 56%, #f2b267 70%);
+}
+.sky-storm {
+  background: linear-gradient(#1c2c45 0%, #3b5069 34%, #76808a 60%, #a08d78 72%);
+  opacity: var(--storm);
+  transition: opacity 1.4s;
+}
+.sun {
+  left: 46%;
+  bottom: 24%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff3cf 0 34%, rgb(255 226 150 / 0.55) 36%, transparent 70%);
+  opacity: calc(1 - var(--storm));
+  transition: opacity 1.4s;
+}
+.clouds {
+  inset: 0 0 40%;
+}
+.cloud {
+  position: absolute;
+  width: 34%;
+  max-width: 210px;
+  animation: drift 64s linear infinite;
+}
+.cloud .strip {
+  opacity: 0;
+  transition: opacity 1.4s;
+}
+.cloud .strip + .strip {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.cloud .strip.on {
+  opacity: 1;
+}
+.cloud .bolt {
+  animation: bolt 7.8s linear infinite;
+}
+@keyframes bolt {
+  0%,
+  4%,
+  9%,
+  100% {
+    opacity: 0;
+  }
+  1%,
+  3%,
+  6%,
+  8% {
+    opacity: 1;
+  }
+}
+.cloud-0 {
+  top: 4%;
+  left: -8%;
+  animation-delay: -12s;
+}
+.cloud-1 {
+  top: 26%;
+  left: -8%;
+  width: 24%;
+  animation-duration: 88s;
+  animation-delay: -52s;
+}
+.cloud-2 {
+  top: 0;
+  left: -8%;
+  width: 28%;
+  animation-duration: 74s;
+  animation-delay: -38s;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-40vw);
+  }
+  to {
+    transform: translateX(112vw);
+  }
+}
+.gulls {
+  inset: 0;
+  transition: opacity 1.2s;
+}
+.gulls.gone {
+  opacity: 0;
+}
+.gull {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  width: 44px;
+  animation: glide 26s linear infinite;
+}
+.gull-1 {
+  top: 34%;
+  width: 30px;
+  animation-duration: 34s;
+  animation-delay: -15s;
+}
+@keyframes glide {
+  0% {
+    transform: translate(-60px, 10px);
+  }
+  30% {
+    transform: translate(34vw, -14px);
+  }
+  60% {
+    transform: translate(66vw, 12px);
+  }
+  100% {
+    transform: translate(110vw, -20px);
+  }
+}
+.sea {
+  inset: 68% 0 0;
+  background: #0f5f66;
+}
+.sea::after {
+  content: '';
+  position: absolute;
+  inset: -40px 0 0;
+  background: #0b1c30;
+  opacity: calc(var(--storm) * 0.42);
+  transition: opacity 1.4s;
+  mask: linear-gradient(transparent 14px, #000 40px);
+}
+.wave {
+  position: absolute;
+  left: -90px;
+  right: -90px;
+  height: 46px;
+  overflow: hidden;
+}
+.wave i {
+  display: block;
+  height: 600%;
+  background-size: auto 100%;
+  animation: rollers 1.32s steps(6) infinite;
+}
+@keyframes rollers {
+  to {
+    transform: translateY(-100%);
+  }
+}
+.wave-back {
+  top: -28px;
+  filter: brightness(0.82);
+  animation: swell 9s ease-in-out infinite alternate;
+}
+.wave-back i {
+  animation-duration: 1.6s;
+  background-position-x: 130px;
+}
+.wave-front {
+  top: -2px;
+  height: 54px;
+  animation: swell 6.5s ease-in-out infinite alternate-reverse;
+}
+@keyframes swell {
+  0% {
+    transform: translate(-50px, 3px);
+  }
+  50% {
+    transform: translate(-10px, calc(-4px - var(--storm) * 7px));
+  }
+  100% {
+    transform: translate(50px, 3px);
+  }
+}
+.rain {
+  inset: -60% -20% 0;
+  background: repeating-linear-gradient(100deg, transparent 0 22px, rgb(214 232 245 / 0.3) 22px 23px, transparent 23px 41px);
+  mask: repeating-linear-gradient(10deg, #000 0 24px, transparent 24px 58px);
+  animation: rain 0.5s linear infinite;
+}
+@keyframes rain {
+  to {
+    transform: translate(-12px, 58px);
+  }
+}
+.lightning {
+  inset: 0;
+  background: #eaf4ff;
+  opacity: 0;
+  animation: lightning 9s linear infinite;
+}
+@keyframes lightning {
+  0%,
+  61%,
+  63.2%,
+  66%,
+  100% {
+    opacity: 0;
+  }
+  61.6% {
+    opacity: 0.55;
+  }
+  63.8% {
+    opacity: 0.3;
+  }
+}
+.lantern {
+  top: 0;
+  left: 3.5%;
+  width: max(34px, 9%);
+  max-width: 52px;
+  padding-top: 46px;
+  transform-origin: 50% 0;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+.lantern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 52px;
+  background: var(--ink);
+}
+.lantern .steady > i {
+  animation: steady 4.6s step-end infinite;
+}
+.lantern .gusty > i {
+  animation: gusty 1.4s step-end infinite;
+}
+@keyframes steady {
+  0%,
+  46%,
+  100% {
+    transform: translateX(-33.3333%);
+  }
+  40% {
+    transform: translateX(-16.6667%);
+  }
+}
+@keyframes gusty {
+  0%,
+  100% {
+    transform: translateX(-33.3333%);
+  }
+  22% {
+    transform: translateX(-50%);
+  }
+  48% {
+    transform: translateX(-33.3333%);
+  }
+  60% {
+    transform: translateX(-16.6667%);
+  }
+  72% {
+    transform: translateX(-50%);
+  }
+}
+.deck {
+  inset: auto 0 0;
+  height: 13%;
+  border-top: var(--line);
+  background:
+    linear-gradient(rgb(255 214 150 / 0.35), transparent 5px),
+    repeating-linear-gradient(94deg, transparent 0 74px, rgb(20 10 6 / 0.55) 74px 76px),
+    linear-gradient(#8a5a3a, #6b4229 55%, #4e2e1d);
+}
+.deck::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0b1c30;
+  opacity: calc(var(--storm) * 0.36);
+  transition: opacity 1.4s;
+}
+.lantern-glow {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 460%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -34%);
+  background: radial-gradient(rgb(255 190 92 / 0.62), transparent 66%);
+  opacity: calc(0.2 + var(--storm) * 0.8);
+}
+@keyframes sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .cloud .bolt,
+  .gull,
+  .wave,
+  .wave i,
+  .rain,
+  .lightning,
+  .lantern,
+  .lantern .strip > i,
+  .play-loop,
+  .play-idle {
+    animation: none !important;
+  }
+  .play-once {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+  .gull-0 {
+    transform: translateX(62vw);
+  }
+  .gull-1 {
+    transform: translateX(78vw);
+  }
+  .cloud-0 {
+    transform: translateX(8vw);
+  }
+  .cloud-1 {
+    transform: translateX(46vw);
+  }
+  .cloud-2 {
+    transform: translateX(76vw);
+  }
+  .rain {
+    display: none;
+  }
+}

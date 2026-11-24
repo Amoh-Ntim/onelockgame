@@ -1,0 +1,8 @@
+{
+  "mode": "built-in image_gen",
+  "files": [
+    "captain-idles-cutout.png",
+    "ambient-actions-cutout.png"
+  ],
+  "prompt": "Use case: background-extraction. Remove the pale white background and all background drop shadows completely. Return isolated transparent cutout sprites, alpha zero everywhere between subjects. Preserve ALL 18 sprites, their exact six-column three-row positions, poses, colors, sizes and details. Do not change the sprite illustrations or grid. Preserve white clothing, feathers and highlights inside subjects; remove ONLY background. No replacement background or checkerboard."
+}

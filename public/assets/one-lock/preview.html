@@ -1,0 +1,572 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Lock · Asset library</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b202b;color:#f6e5c5;font:16px system-ui;padding:32px}h1{margin:0}p{max-width:850px;color:#c0cece;line-height:1.5}button{padding:10px 16px;background:#e5ae52;border:0;border-radius:8px;font:inherit;cursor:pointer}section{margin:36px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}figure{margin:0;padding:12px;background:#173541;border:1px solid #31505c;border-radius:12px}canvas{width:100%;height:200px;object-fit:contain;background:repeating-conic-gradient(#bbc2c2 0% 25%,#e0e4e4 0% 50%) 0/20px 20px;border-radius:8px}figcaption{padding-top:10px;font-size:14px}a{color:#efbe6b}.demo{max-width:380px} @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><h1>One Lock · Asset library</h1><p>56 generated key poses, symbols and effects. Checkerboards show transparency. These raster assets support pose changes and transform animation; continuous facial blending needs a separate layered rig.</p><button id="motion">Play chest opening</button><figure class="demo"><canvas id="chest" width="512" height="512"></canvas><figcaption>Chest opening key poses</figcaption></figure><main id="library"></main><script>
+const manifest={
+  "generator": "built-in image_gen",
+  "format": "RGBA PNG",
+  "status": "Raster key poses and supporting art; not a layered rig or finished animation.",
+  "sheets": [
+    {
+      "file": "captain-tension.png",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "frames": [
+        {
+          "name": "smug",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "alert",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "nervous",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "sweating",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "panicking",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "idle-blink",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "chest-states.png",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "frames": [
+        {
+          "name": "closed",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "charged",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "opening-early",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "opening-mid",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "open",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "name": "open-glow",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pirate-symbols.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "frames": [
+        {
+          "name": "skull",
+          "rect": [
+            0,
+            0,
+            444,
+            444
+          ]
+        },
+        {
+          "name": "anchor",
+          "rect": [
+            444,
+            0,
+            443,
+            444
+          ]
+        },
+        {
+          "name": "compass",
+          "rect": [
+            887,
+            0,
+            443,
+            444
+          ]
+        },
+        {
+          "name": "cutlass",
+          "rect": [
+            1330,
+            0,
+            444,
+            444
+          ]
+        },
+        {
+          "name": "parrot",
+          "rect": [
+            0,
+            444,
+            444,
+            443
+          ]
+        },
+        {
+          "name": "gem",
+          "rect": [
+            444,
+            444,
+            443,
+            443
+          ]
+        },
+        {
+          "name": "doubloon",
+          "rect": [
+            887,
+            444,
+            443,
+            443
+          ]
+        },
+        {
+          "name": "map",
+          "rect": [
+            1330,
+            444,
+            444,
+            443
+          ]
+        }
+      ]
+    },
+    {
+      "file": "captain-reactions.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        {
+          "name": "wasted-laugh",
+          "rect": [
+            0,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "weak-wag",
+          "rect": [
+            362,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "decent-nod",
+          "rect": [
+            724,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "strong-gulp",
+          "rect": [
+            1086,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "key-clue-spit",
+          "rect": [
+            0,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "tumbler-gasp",
+          "rect": [
+            362,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "defeat",
+          "rect": [
+            724,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "hat-tip",
+          "rect": [
+            1086,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-toss",
+          "rect": [
+            0,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "victory-jig",
+          "rect": [
+            362,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "goodbye",
+          "rect": [
+            724,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "salute",
+          "rect": [
+            1086,
+            724,
+            362,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "file": "parrot-effects.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        {
+          "name": "perched",
+          "rect": [
+            0,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "squawk",
+          "rect": [
+            362,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "side-eye",
+          "rect": [
+            724,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "startled",
+          "rect": [
+            1086,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "preening",
+          "rect": [
+            0,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "falling",
+          "rect": [
+            362,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "medal-flight",
+          "rect": [
+            724,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "medal",
+          "rect": [
+            1086,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-front",
+          "rect": [
+            0,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-angle",
+          "rect": [
+            362,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "coin-edge",
+          "rect": [
+            724,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "sparkle",
+          "rect": [
+            1086,
+            724,
+            362,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ambient-lock.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        {
+          "name": "wave-a",
+          "rect": [
+            0,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "wave-b",
+          "rect": [
+            362,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "fair-cloud",
+          "rect": [
+            724,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "storm-cloud",
+          "rect": [
+            1086,
+            0,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "gull-up",
+          "rect": [
+            0,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "gull-down",
+          "rect": [
+            362,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lantern-off",
+          "rect": [
+            724,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lantern-on",
+          "rect": [
+            1086,
+            362,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lock-closed",
+          "rect": [
+            0,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "lock-open",
+          "rect": [
+            362,
+            724,
+            362,
+            362
+          ]
+        },
+        {
+          "name": "tumbler-pin",
+          "rect": [
+            724,
+            724,
+            261,
+            362
+          ]
+        },
+        {
+          "name": "banner",
+          "rect": [
+            985,
+            724,
+            463,
+            362
+          ]
+        }
+      ]
+    }
+  ]
+}
+;const images={};let timer;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function draw(canvas,img,rect){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);const [x,y,w,h]=rect;const scale=Math.min(canvas.width/w,canvas.height/h);ctx.drawImage(img,x,y,w,h,(canvas.width-w*scale)/2,(canvas.height-h*scale)/2,w*scale,h*scale)}
+Promise.all(manifest.sheets.map(s=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{images[s.file]=img;resolve()};img.onerror=reject;img.src=s.file}))).then(()=>{for(const s of manifest.sheets){const section=document.createElement('section');const h=document.createElement('h2');h.textContent=s.file.replace('.png','');section.append(h);const grid=document.createElement('div');grid.className='grid';for(const f of s.frames){const figure=document.createElement('figure');const c=document.createElement('canvas');c.width=400;c.height=400;c.setAttribute('role','img');c.setAttribute('aria-label',f.name);draw(c,images[s.file],f.rect);const cap=document.createElement('figcaption');cap.textContent=f.name;figure.append(c,cap);grid.append(figure)}section.append(grid);document.querySelector('#library').append(section)}const s=manifest.sheets.find(s=>s.file==='chest-states.png');const canvas=document.querySelector('#chest');draw(canvas,images[s.file],s.frames[0].rect);document.querySelector('#motion').onclick=()=>{clearInterval(timer);let i=0;if(reduced.matches){draw(canvas,images[s.file],s.frames[5].rect);return}draw(canvas,images[s.file],s.frames[0].rect);timer=setInterval(()=>{i++;draw(canvas,images[s.file],s.frames[i].rect);if(i===5)clearInterval(timer)},180)};document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer)})}).catch(()=>{document.querySelector('#library').textContent='Could not load a PNG. Keep this HTML beside the six image files.'});
+</script></html>

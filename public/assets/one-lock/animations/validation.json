@@ -1,0 +1,295 @@
+{
+  "sheets": 19,
+  "clips": 57,
+  "frames": 342,
+  "webpBytes": 10606780,
+  "previewJavaScriptSyntax": "passed",
+  "browserPlayback": "Not verified: browser access host unavailable",
+  "checks": [
+    {
+      "id": "captain.laugh",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.wag",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.nod",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.gulp",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.spit",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.gasp",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.defeat",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.tip",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.toss",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.jig",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.bye",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.salute",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.smug",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.alert",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.nervous",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.sweating",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.panicking",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.sigh",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.yawn",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.polish-ring",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.count-coins",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.pat-chest",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.hug-chest",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.sit-chest",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.focus",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.drum-fingers",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "captain.blink",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.perched",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.squawk",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.side-eye",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.startled",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.preening",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.falling",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.medal-flight",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.cackle",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "parrot.landing",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.skull",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.anchor",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.compass",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.cutlass",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.parrot-symbol",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.gem",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.doubloon",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "symbols.map",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.chest-open",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.chest-slam",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.chest-charge",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.unlock",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.pin-click",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.banner-unfurl",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.coin-spin",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.sparkle",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.medal-drop",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.waves",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.lantern",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.gull-flight",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    },
+    {
+      "id": "items.storm",
+      "nonEmptyFrames": 6,
+      "hasTransparency": true
+    }
+  ]
+}

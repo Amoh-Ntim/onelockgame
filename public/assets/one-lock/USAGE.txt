@@ -1,0 +1,42 @@
+ONE LOCK — GENERATED ART PACK
+
+Created from plan.md using the built-in image_gen tool.
+Open preview.html to inspect every frame and play the chest key poses.
+manifest.json supplies source dimensions and named pixel rectangles.
+prompts.json preserves the six final generation prompts.
+
+CONTENTS: 56 frames across six RGBA PNG atlases.
+Captain tension: five resting moods plus an idle blink.
+Captain reactions: twelve event poses, including three defeat-sequence beats.
+Chest: closed, charged, two opening stages, open, open with glow.
+Symbols: skull, anchor, compass, cutlass, parrot, gem, doubloon, map.
+Parrot/effects: seven parrot poses, medal, three coin angles, sparkle.
+Ambient/lock: waves, clouds, gulls, lantern, locks, pin, blank winner banner.
+
+IMPLEMENTATION
+Use the manifest rectangles with canvas drawImage, or atlas clipping.
+Keep a fixed logical frame rather than auto-trimming each pose.
+Captain tension ranges: smug 0-.2, alert .2-.5, nervous .5-.75,
+sweating .75-.9, panicking .9-1. Select or crossfade key poses.
+Reaction sequence for a cracked chest: defeat > hat-tip > coin-toss.
+Chest opening sequence: closed > charged > opening-early > opening-mid > open > open-glow.
+Use separate doubloon and sparkle sprites for transform/opacity particles.
+Symbols can bob, tilt or pulse as whole sprites; their internal parts are not separated.
+Overlay winner names and counters in HTML; never bake usernames into art.
+Animate waves with small translations; these strips are not guaranteed seamless tiles.
+Crossfade fair/storm clouds and lantern states. Transform the gull poses.
+Respect prefers-reduced-motion: select final poses; disable shake and particles.
+Pause animation when offscreen or document hidden. Profile on target devices.
+
+LIMITS / HANDOFF
+These are raster key-pose assets, not SVG vectors, a .riv file, a skeletal rig,
+or complete frame-by-frame clips. Facial parts, eyes, hands and chest lid are
+not separated. Smooth focus tracking, blinking over every expression and
+continuous tension blending still require rig artwork and implementation.
+Some poses vary slightly in scale and alignment. Chest opening-mid has fewer
+visible contents than the final open pose; use brief transitions or refine
+when rigging. Generated art needs final alignment and mobile-size review.
+The parrot sidekick has a tiny pirate hat; the picker icon is a simpler variant.
+The two wave shapes are key states, not a seamless ocean texture.
+Counter, board rows and feedback-peg motion should be implemented in UI code.
+The preview is an asset review page, not the planned game implementation.

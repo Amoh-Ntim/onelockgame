@@ -17,7 +17,18 @@ export type Feedback = {
 export type Difficulty = {
   slots: number;
   symbols: number;
-  tumblers: number;
+  /** Locks the crew must open to open the chest. More locks keep coming after that, until reset. */
+  goal: number;
+  /** About how many codes the parrot's clues leave possible when a lock begins. */
+  startCodes: number;
+};
+
+/** A free guess with its answer, already on the board when a lock begins. */
+export type Clue = {
+  guess: Code;
+  feedback: Feedback;
+  before: number;
+  after: number;
 };
 
 export type Player = {
@@ -50,25 +61,29 @@ export type KeyClue = {
   after: number;
 };
 
+/** 'open' until reset, even once the chest is open. Then 'cracked' if the chest was opened, else 'held'. */
 export type LockStatus = 'open' | 'cracked' | 'held';
 
 export type LockPublicState = {
   postId: string;
   number: number;
   difficulty: Difficulty;
-  /** 0-based tumbler being attacked right now. */
+  /** How many locks are open, which is also the 0-based index of the one being attacked. */
   tumbler: number;
+  /** The parrot's clues for the lock being attacked. */
+  clues: Clue[];
   status: LockStatus;
   openedAt: number;
   closesAt: number;
+  /** When the chest came open, i.e. the last lock of the goal. */
   crackedAt: number | null;
-  /** Possible codes per tumbler: symbols ** slots. */
+  /** Codes possible when the current lock began, after the parrot's clues. */
   total: number;
   remaining: number;
   guessCount: number;
   cracker: Player | null;
   keyClue: KeyClue | null;
-  /** Codes already public: cracked tumblers, plus every tumbler once the lock is closed. */
+  /** Codes already public: every open lock, plus the last one once the day is over. */
   revealed: Code[];
 };
 
@@ -78,6 +93,14 @@ export type Viewer = {
   guessesUsed: number;
   guessesMax: number;
   streak: { current: number; best: number };
+  /** Has posted today's result as a comment. */
+  commented: boolean;
+};
+
+/** How far the crew got before. */
+export type CrewHistory = {
+  record: number;
+  previous: { number: number; depth: number } | null;
 };
 
 export type InitResponse = {
@@ -86,7 +109,11 @@ export type InitResponse = {
   /** null when logged out. */
   viewer: Viewer | null;
   serverNow: number;
-  next: { opensAt: number; difficulty: Difficulty } | null;
+  next: { opensAt: number; slots: number; symbols: number } | null;
+  crew: CrewHistory;
+  subreddit: string | null;
+  /** If this chest is over and a newer one is out: its post. */
+  newer: string | null;
   /** Realtime channel for this lock. */
   channel: string;
 };
@@ -108,13 +135,17 @@ export type GuessResponse =
 
 export type RealtimeMessage =
   | { type: 'guess_added'; record: GuessRecord }
-  | { type: 'tumbler_cracked'; tumbler: number; player: Player; code: Code }
   | {
-      type: 'chest_cracked';
-      cracker: Player;
-      keyClue: KeyClue | null;
-      totalGuesses: number;
-      crackedAt: number;
-      codes: Code[];
+      type: 'tumbler_cracked';
+      tumbler: number;
+      player: Player;
+      code: Code;
+      /** The lock behind it. */
+      next: { clues: Clue[]; total: number };
+      /** Set when this was the last lock of the goal. */
+      crackedAt: number | null;
     }
-  | { type: 'lock_held'; codes: Code[] };
+  | { type: 'lock_closed'; status: 'cracked' | 'held'; codes: Code[] };
+
+/** For the one-tap Reddit actions on the result card. */
+export type ActionResponse = { ok: boolean };

@@ -1,136 +1,154 @@
 import { useState } from 'react';
 import banner from '../assets/generated/banner.webp';
-import type { GuessRecord, LockPublicState } from '../../shared/types.ts';
-import { eliminationRatio, ruledOut } from '../../shared/reactions.ts';
-import { share } from '../api/platform.ts';
-import type { GameState } from '../hooks/gameStore.ts';
-import { formatDuration, useCountdown } from '../hooks/useCountdown.ts';
+import { ruledOut } from '../../shared/reactions.ts';
+import { bestGuess, locksOpen, resultText } from '../../shared/result.ts';
+import { openPost, openSubreddit, share } from '../api/platform.ts';
+import type { GameState, GameStore } from '../hooks/gameStore.ts';
+import { useCountdown } from '../hooks/useCountdown.ts';
 import { Sheet } from './Sheet.tsx';
-import { SymbolIcon } from './Sprite.tsx';
+import { Pegs, SymbolIcon } from './Sprite.tsx';
 import { Strip } from './Strip.tsx';
 
-export function bestGuess(guesses: GuessRecord[], me: string | null): GuessRecord | null {
-  let best: GuessRecord | null = null;
-  for (const g of guesses) {
-    if (g.player.name !== me || g.wasted) continue;
-    if (!best || eliminationRatio(g.remainingBefore, g.remainingAfter) > eliminationRatio(best.remainingBefore, best.remainingAfter)) best = g;
-  }
-  return best;
-}
+type Busy = '' | 'comment' | 'join';
 
-/** Spoiler-free: says how it went, never what the code was. */
-export function shareText(lock: LockPublicState, best: GuessRecord | null): string {
-  const lines =
-    lock.status === 'cracked'
-      ? [
-          `One Lock #${lock.number}: cracked in ${lock.guessCount} guesses (${formatDuration((lock.crackedAt ?? lock.openedAt) - lock.openedAt)})`,
-          lock.cracker && `Cracker: u/${lock.cracker.name}`,
-          lock.keyClue && `Key Clue: u/${lock.keyClue.player.name} (${lock.keyClue.before.toLocaleString('en-US')} to ${lock.keyClue.after.toLocaleString('en-US')})`,
-        ]
-      : [`One Lock #${lock.number}: the captain held on against ${lock.guessCount} guesses. ${lock.remaining.toLocaleString('en-US')} codes were left.`];
-  if (best) lines.push(`My best guess ruled out ${ruledOut(best.remainingBefore, best.remainingAfter)}.`);
-  return lines.filter(Boolean).join('\n');
-}
-
-export function ResultsCard({ state, onClose, onPractice }: { state: GameState; onClose: () => void; onPractice: () => void }) {
+/** The one end card: out of guesses, chest cracked, or lock held. */
+export function ResultsCard({ store, state, onClose, onPractice }: { store: GameStore; state: GameState; onClose: () => void; onPractice: () => void }) {
   const lock = state.lock!;
-  const { viewer, next, skew, guesses } = state;
+  const { viewer, next, skew, guesses, crew, subreddit, newer } = state;
+  const me = viewer?.name ?? null;
   const countdown = useCountdown(next?.opensAt ?? null, skew);
+  const [busy, setBusy] = useState<Busy>('');
+  const [failed, setFailed] = useState('');
+  const [joined, setJoined] = useState(false);
   const [shared, setShared] = useState('');
-  const best = bestGuess(guesses, viewer?.name ?? null);
-  const cracked = lock.status === 'cracked';
-  const youDidIt = cracked && viewer !== null && lock.cracker?.name === viewer.name;
+
+  const open = lock.status === 'open';
+  const chestOpen = lock.crackedAt !== null;
+  const mine = guesses.filter((g) => g.player.name === me);
+  const best = bestGuess(guesses, me);
+  const openedByMe = mine.filter((g) => g.tier === 'crack').length;
+  const youCracked = chestOpen && me !== null && lock.cracker?.name === me;
+  const text = me && mine.length > 0 ? resultText(lock, guesses, me) : '';
+
+  const ribbon = !open ? (chestOpen ? 'Chest cracked' : 'The lock held') : youCracked ? 'You cracked it' : openedByMe ? (openedByMe === 1 ? 'Lock opened' : 'Locks opened') : 'Well guessed';
+  const lead = youCracked
+    ? `You turned the last lock of chest #${lock.number}.`
+    : openedByMe
+      ? `You opened ${openedByMe === 1 ? 'a lock' : `${openedByMe} locks`} for the crew.`
+      : !open && chestOpen
+        ? `u/${lock.cracker?.name ?? 'someone'} turned the last lock of chest #${lock.number}.`
+        : !open
+          ? 'Captain Ironlock keeps his gold.'
+          : 'Every clue you leave helps the next player.';
+
+  const doComment = async () => {
+    setBusy('comment');
+    setFailed('');
+    if (!(await store.comment())) setFailed("Reddit didn't take the comment. Try again in a moment.");
+    setBusy('');
+  };
+  const doJoin = async () => {
+    setBusy('join');
+    if (await store.join()) setJoined(true);
+    else if (subreddit) openSubreddit(subreddit);
+    setBusy('');
+  };
 
   return (
     <Sheet label="Results" onClose={onClose} className="results">
       <div className="ribbon" style={{ backgroundImage: `url(${banner})` }}>
-        <span>{cracked ? 'Chest cracked' : 'The lock held'}</span>
+        <span>{ribbon}</span>
       </div>
-      <p className="results-lead">
-        {cracked ? (
-          <>
-            {youDidIt ? 'You made' : <><b>u/{lock.cracker?.name ?? 'someone'}</b> made</>} the guess that opened lock #{lock.number}.
-          </>
-        ) : (
-          <>
-            Captain Ironlock keeps his gold. {lock.remaining.toLocaleString('en-US')} {lock.remaining === 1 ? 'code was' : 'codes were'} still possible.
-          </>
-        )}
-      </p>
+      <p className="results-lead">{lead}</p>
 
-      {lock.revealed.length > 0 && (
-        <div className="reveal-codes">
-          {lock.revealed.map((code, t) => (
-            <div key={t} className="reveal-code" aria-label={`Code ${t + 1}`}>
-              {code.map((s, i) => (
-                <span key={i} className="tile" style={{ animationDelay: `${200 + (t * code.length + i) * 90}ms` }}>
-                  <SymbolIcon index={s} label />
-                </span>
-              ))}
-            </div>
+      {mine.length > 0 && (
+        <ul className="my-guesses" aria-label="Your guesses">
+          {mine.map((g) => (
+            <li key={g.id}>
+              <span className="my-code">{g.guess.map((s, i) => <SymbolIcon key={i} index={s} label />)}</span>
+              <Pegs exact={g.feedback.exact} close={g.feedback.close} slots={lock.difficulty.slots} />
+              <span className="my-cut">{g.tier === 'crack' ? 'Opened' : `−${ruledOut(g.remainingBefore, g.remainingAfter)}`}</span>
+            </li>
           ))}
-        </div>
+        </ul>
+      )}
+
+      {!open && lock.revealed.length > 0 && (
+        <p className="held-code">
+          The lock that held: {lock.revealed.at(-1)!.map((s, i) => <span key={i} className="tile"><SymbolIcon index={s} label /></span>)}
+        </p>
       )}
 
       <dl className="stats">
         <div>
-          <dt>Guesses</dt>
-          <dd>{lock.guessCount}</dd>
+          <dt>{chestOpen ? 'locks deep' : `of ${lock.difficulty.goal} locks open`}</dt>
+          <dd>{lock.tumbler}</dd>
         </div>
-        {cracked && lock.crackedAt && (
+        {best && (
           <div>
-            <dt>Time</dt>
-            <dd>{formatDuration(lock.crackedAt - lock.openedAt)}</dd>
+            <dt>your best cut</dt>
+            <dd>{ruledOut(best.remainingBefore, best.remainingAfter)}</dd>
           </div>
         )}
         {viewer && (
           <div>
-            <dt>Your streak</dt>
-            <dd>{viewer.streak.current} {viewer.streak.current === 1 ? 'day' : 'days'}</dd>
+            <dt>day streak</dt>
+            <dd>{viewer.streak.current}</dd>
+          </div>
+        )}
+        {!viewer && crew.record > 0 && (
+          <div>
+            <dt>crew record</dt>
+            <dd>{crew.record}</dd>
           </div>
         )}
       </dl>
 
-      <ul className="credits">
-        {lock.keyClue && (
-          <li>
-            <Strip clip="items.medal-drop" />
-            <span>
-              <b>Key Clue</b> u/{lock.keyClue.player.name} took it from {lock.keyClue.before.toLocaleString('en-US')} to {lock.keyClue.after.toLocaleString('en-US')} with guess {lock.keyClue.guessId}
-            </span>
-          </li>
-        )}
-        {best && (
-          <li>
-            <Strip clip="items.coin-spin" />
-            <span>
-              <b>Your best guess</b> ruled out {ruledOut(best.remainingBefore, best.remainingAfter)} of what was left
-            </span>
-          </li>
-        )}
-      </ul>
-
-      <div className="results-actions">
-        <button
-          type="button"
-          className="btn"
-          onClick={async () => {
-            const r = await share(shareText(lock, best));
-            setShared(r === 'copied' ? 'Copied' : r === 'failed' ? "Couldn't share" : 'Shared');
-          }}
-        >
-          {shared || 'Share result'}
-        </button>
-        <button type="button" className="btn ghost" onClick={onPractice}>
-          Practice lock
-        </button>
-      </div>
-      {next && countdown && (
-        <p className="next-up">
-          Next chest in <b>{countdown}</b>: {next.difficulty.slots} slots, {next.difficulty.symbols} symbols
-          {next.difficulty.tumblers > 1 && `, ${next.difficulty.tumblers} tumblers`}
+      {lock.keyClue && (
+        <p className="credit">
+          <Strip clip="items.medal-drop" />
+          <span>
+            <b>Key Clue{open ? ' so far' : ''}:</b> {lock.keyClue.player.name === me ? 'yours' : `u/${lock.keyClue.player.name}`}, {lock.keyClue.before.toLocaleString('en-US')} codes down to {lock.keyClue.after.toLocaleString('en-US')}
+          </span>
         </p>
       )}
+
+      {newer ? (
+        <button type="button" className="btn big" onClick={() => openPost(newer)}>Play today's chest</button>
+      ) : viewer?.commented ? (
+        <p className="posted">Posted. The crew is waiting in the comments.</p>
+      ) : viewer && mine.length > 0 ? (
+        <>
+          <p className="preview-comment">{text}</p>
+          <button type="button" className="btn" disabled={busy !== ''} onClick={() => void doComment()}>
+            {busy === 'comment' ? 'Posting…' : 'Post as my comment'}
+          </button>
+          {failed && <p className="failed" role="alert">{failed}</p>}
+        </>
+      ) : null}
+
+      <div className="results-more">
+        {subreddit && viewer && (
+          <button type="button" className="text-btn" disabled={busy !== '' || joined} onClick={() => void doJoin()}>
+            {joined ? `Joined r/${subreddit}` : `Join r/${subreddit}`}
+          </button>
+        )}
+        {text && (
+          <button
+            type="button"
+            className="text-btn"
+            onClick={async () => {
+              const r = await share(text);
+              setShared(r === 'copied' ? 'Copied' : r === 'failed' ? "Couldn't share" : 'Shared');
+            }}
+          >
+            {shared || 'Share'}
+          </button>
+        )}
+        <button type="button" className="text-btn" onClick={onPractice}>Practice</button>
+      </div>
+      {countdown && <p className="next-up">New chest in <b>{countdown}</b>. Tomorrow's codes: {next!.slots} symbols out of {next!.symbols}.</p>}
+      {!open && !newer && <p className="next-up">The crew got {locksOpen(lock)}.</p>}
     </Sheet>
   );
 }

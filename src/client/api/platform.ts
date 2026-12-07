@@ -1,6 +1,6 @@
 // The few things the client asks Reddit itself to do. In `npm run dev` there is no
 // Reddit around, so each one falls back to a plain browser equivalent.
-import { requestExpandedMode, showLoginPrompt, showShareSheet } from '@devvit/web/client';
+import { navigateTo, requestExpandedMode, showLoginPrompt, showShareSheet } from '@devvit/web/client';
 
 const DEV = import.meta.env.DEV;
 
@@ -14,11 +14,19 @@ export function promptLogin() {
   else showLoginPrompt();
 }
 
+export function openPost(postId: string) {
+  if (!DEV) navigateTo(`https://www.reddit.com/comments/${postId.replace(/^t3_/, '')}`);
+}
+
+export function openSubreddit(name: string) {
+  if (!DEV) navigateTo(`https://www.reddit.com/r/${name}`);
+}
+
 /** Resolves to what happened, so the button can say so. */
 export async function share(text: string): Promise<'shared' | 'copied' | 'failed'> {
   try {
     if (!DEV) {
-      await showShareSheet({ title: 'One Lock', text });
+      await showShareSheet({ title: "Captain's Chest", text });
       return 'shared';
     }
     await navigator.clipboard.writeText(text);

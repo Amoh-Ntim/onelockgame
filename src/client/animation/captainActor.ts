@@ -2,7 +2,7 @@
 // how to get from one to the other. *When* he reacts is captainDirector's job.
 import { type Mood, moodFor } from '../../shared/reactions.ts';
 import { ClipPlayer, type Cue, cues, type Pose, type View } from './clipPlayer.ts';
-import { CLIPS, type ClipId, loadClip, preloadClips } from './clipSource.ts';
+import { type ClipId, loadClip, preloadClips } from './clipSource.ts';
 
 export type Focus = 'player' | 'picker' | 'board' | 'counter' | 'chest';
 
@@ -60,22 +60,20 @@ const MOOD_BEAT: Record<Mood, () => Cue[]> = {
   panicking: () => cues('captain.panicking', [[0, rand(250, 600)], [1, 150], [2, 130], [3, 120], [2, 120], [3, 120], [4, 120], [2, 120], [3, 130], [5, 260]]),
 };
 
-/** Things he does now and then instead. Chest ones need the real chest out of the way. */
+/** Things he does now and then instead. */
 const ASIDES: Record<Mood, readonly { clip: ClipId; order: Parameters<typeof cues>[1] }[]> = {
   smug: [
     { clip: 'captain.polish-ring', order: [[0, 300], [1, 220], [2, 200], [3, 200], [2, 200], [3, 220], [4, 800], [5, 320]] },
-    { clip: 'captain.pat-chest', order: [[0, 320], [1, 200], [2, 180], [3, 260], [2, 170], [4, 260], [2, 170], [3, 300], [5, 340]] },
     { clip: 'captain.yawn', order: [[0, 220], [1, 220], [2, 320], [3, 620], [4, 280], [5, 260]] },
-    { clip: 'captain.blink', order: [[0, 700], [1, 90], [2, 110], [3, 90], [4, 500]] },
-  ],
-  alert: [
-    { clip: 'captain.drum-fingers', order: [[0, 300], [1, 150], [2, 160], [3, 150], [4, 160], [1, 150], [2, 160], [3, 150], [4, 160], [5, 420]] },
-    { clip: 'captain.focus', order: [[0, 380], [1, 320], [2, 260], [3, 420], [4, 520], [5, 300]] },
     { clip: 'captain.sigh', order: [[0, 180], [1, 200], [2, 260], [3, 460], [4, 300], [5, 260]] },
   ],
-  nervous: [{ clip: 'captain.focus', order: [[0, 180], [3, 260], [4, 340], [0, 200], [4, 320], [5, 200]] }],
-  sweating: [{ clip: 'captain.hug-chest', order: [[0, 320], [1, 200], [2, 260], [3, 520], [4, 700], [3, 420], [5, 900], [2, 220], [1, 180]] }],
-  panicking: [{ clip: 'captain.sit-chest', order: [[0, 320], [1, 240], [2, 300], [3, 520], [4, 900], [3, 420], [4, 700], [2, 240], [1, 200]] }],
+  alert: [
+    { clip: 'captain.nod', order: [[0, 240], [1, 200], [2, 200], [3, 420], [2, 180], [4, 260], [5, 260]] },
+    { clip: 'captain.sigh', order: [[0, 180], [1, 200], [2, 260], [3, 460], [4, 300], [5, 260]] },
+  ],
+  nervous: [{ clip: 'captain.gulp', order: [[1, 260], [2, 220], [3, 360], [4, 420], [2, 200]] }],
+  sweating: [{ clip: 'captain.gulp', order: [[1, 220], [2, 200], [3, 320], [4, 320], [5, 520]] }],
+  panicking: [{ clip: 'captain.gasp', order: [[1, 200], [2, 200], [3, 420], [2, 200], [1, 180]] }],
 };
 
 const GLANCE = cues('captain.focus', [[0, 240], [3, 220], [4, 520], [3, 180], [5, 200]]);
@@ -87,11 +85,6 @@ const LATER: ClipId[] = [
 ];
 
 export class CaptainActor {
-  /** Told when he is, or stops being, drawn together with a chest of his own. */
-  onComposite: ((on: boolean) => void) | null = null;
-  /** Off while the real chest is busy opening. */
-  mayUseChest: () => boolean = () => true;
-
   private readonly player: ClipPlayer;
   private mood: Mood = 'smug';
   private tension = 0;
@@ -102,7 +95,6 @@ export class CaptainActor {
   private lastAside = '';
   private lastGlance = 0;
   private reduced = false;
-  private composite = false;
   private popAt = -10;
   private clock = 0;
   private destroyed = false;
@@ -110,12 +102,6 @@ export class CaptainActor {
   constructor(canvas: HTMLCanvasElement, onReady: () => void, opts: { preload: boolean } = { preload: true }) {
     this.player = new ClipPlayer(canvas, CAPTAIN_VIEW);
     this.player.pose = this.pose;
-    this.player.onCue = (cue) => {
-      const on = 'chest' in CLIPS[cue.clip];
-      if (on === this.composite) return;
-      this.composite = on;
-      this.onComposite?.(on);
-    };
     // Let the first setTension decide which mood to fetch.
     queueMicrotask(async () => {
       await loadClip(MOOD_CLIP[this.mood]);
@@ -152,7 +138,7 @@ export class CaptainActor {
   /** Something over there is worth a look. Only bothers when he is at ease, and not constantly. */
   setFocus(target: Focus) {
     const calm = this.resting === 'mood' && (this.mood === 'smug' || this.mood === 'alert');
-    if (target === 'player' || this.reacting || this.composite || this.reduced || !calm) return;
+    if (target === 'player' || this.reacting || this.reduced || !calm) return;
     if (performance.now() - this.lastGlance < 14_000) return;
     this.lastGlance = performance.now();
     const turn = ++this.turn;
@@ -217,7 +203,7 @@ export class CaptainActor {
     }
     // Two or three rounds of the mood, then an aside.
     if (this.beats % 3 === 0) {
-      const options = ASIDES[this.mood].filter((a) => a.clip !== this.lastAside && (!('chest' in CLIPS[a.clip]) || this.mayUseChest()));
+      const options = ASIDES[this.mood].filter((a) => a.clip !== this.lastAside || ASIDES[this.mood].length === 1);
       const aside = options[Math.floor(Math.random() * options.length)];
       this.lastAside = aside?.clip ?? '';
       if (aside) return cues(aside.clip, aside.order);
@@ -228,7 +214,7 @@ export class CaptainActor {
   /** Breathing, and a small bounce when a reaction lands. The acting itself is in the drawings. */
   private pose = (seconds: number): Pose => {
     this.clock = seconds;
-    if (this.reduced || this.composite) return { scaleX: 1, scaleY: 1, lift: 0 };
+    if (this.reduced) return { scaleX: 1, scaleY: 1, lift: 0 };
     const breath = Math.sin(seconds * (1.7 + this.tension * 2.6)) * (0.004 + this.tension * 0.004);
     const t = seconds - this.popAt;
     const pop = t < 0.7 ? -0.045 * Math.exp(-t * 7) * Math.cos(t * 19) : 0;

@@ -3,11 +3,12 @@ import type { RealtimeHandlers, Transport } from '../src/client/api/transport.ts
 import type { GameEvent } from '../src/client/hooks/gameStore.ts';
 import { LockStore } from '../src/client/hooks/useLock.ts';
 import { coach, PracticeStore } from '../src/client/practice/practiceEngine.ts';
+import { evidenceFor } from '../src/shared/rules.ts';
 import type { GuessRecord, InitResponse, LockPublicState, Viewer } from '../src/shared/types.ts';
 
-const viewer: Viewer = { name: 'me', snoovatarUrl: null, guessesUsed: 0, guessesMax: 3, streak: { current: 0, best: 0 } };
+const viewer: Viewer = { name: 'me', snoovatarUrl: null, guessesUsed: 0, guessesMax: 3, streak: { current: 0, best: 0 }, commented: false };
 const baseLock: LockPublicState = {
-  postId: 't3_a', number: 1, difficulty: { slots: 4, symbols: 6, tumblers: 2 }, tumbler: 0, status: 'open', openedAt: 0,
+  postId: 't3_a', number: 1, difficulty: { slots: 4, symbols: 6, goal: 2, startCodes: 12 }, tumbler: 0, clues: [], status: 'open', openedAt: 0,
   closesAt: Date.now() + 1e7, crackedAt: null, total: 1296, remaining: 1296, guessCount: 0, cracker: null, keyClue: null, revealed: [],
 };
 const rec = (id: number, name = 'crew', extra: Partial<GuessRecord> = {}): GuessRecord => ({
@@ -19,7 +20,9 @@ function setup() {
   const server = { lock: baseLock, guesses: [] as GuessRecord[], viewer };
   let rt!: RealtimeHandlers;
   const transport = {
-    init: vi.fn(async (): Promise<InitResponse> => ({ ...structuredClone(server), serverNow: Date.now(), next: null, channel: 'c' })),
+    init: vi.fn(async (): Promise<InitResponse> => ({ ...structuredClone(server), serverNow: Date.now(), next: null, channel: 'c', crew: { record: 0, previous: null }, subreddit: null, newer: null })),
+    comment: vi.fn(async () => true),
+    join: vi.fn(async () => true),
     guess: vi.fn<Transport['guess']>(),
     connect: (_: string, h: RealtimeHandlers) => {
       rt = h;
@@ -83,18 +86,54 @@ describe('LockStore', () => {
     t.store.stop();
   });
 
-  it('opens a tumbler once, then the chest', async () => {
+  it('opens a lock once, then the chest, and keeps going', async () => {
     const t = setup();
     t.store.start();
     await settle();
     const p = { name: 'crew', snoovatarUrl: null };
+    const clue = { guess: [1, 1, 1, 1], feedback: { exact: 1, close: 0 }, before: 1296, after: 14 };
+    const crack = (tumbler: number, crackedAt: number | null) =>
+      t.rt().onMessage({ type: 'tumbler_cracked', tumbler, player: p, code: [0, 0, 0, tumbler], next: { clues: [clue], total: 14 }, crackedAt });
     t.rt().onMessage({ type: 'guess_added', record: rec(1, 'crew', { tier: 'crack' }) });
-    t.rt().onMessage({ type: 'tumbler_cracked', tumbler: 0, player: p, code: [0, 0, 0, 0] });
-    t.rt().onMessage({ type: 'tumbler_cracked', tumbler: 0, player: p, code: [0, 0, 0, 0] });
-    expect(t.store.getState().lock).toMatchObject({ tumbler: 1, remaining: 1296, revealed: [[0, 0, 0, 0]] });
-    for (let i = 0; i < 2; i++)
-      t.rt().onMessage({ type: 'chest_cracked', cracker: p, keyClue: null, totalGuesses: 1, crackedAt: 9, codes: [[0, 0, 0, 0], [1, 1, 1, 1]] });
-    expect(t.events.map((e) => e.type)).toEqual(['guess', 'tumbler', 'cracked']);
+    crack(0, null);
+    crack(0, null);
+    expect(t.store.getState().lock).toMatchObject({ tumbler: 1, remaining: 14, total: 14, clues: [clue], revealed: [[0, 0, 0, 0]], crackedAt: null });
+    t.rt().onMessage({ type: 'guess_added', record: rec(2, 'crew', { tier: 'crack', tumbler: 1 }) });
+    crack(1, 99);
+    expect(t.store.getState().lock).toMatchObject({ tumbler: 2, status: 'open', crackedAt: 99, cracker: { name: 'crew' } });
+    t.rt().onMessage({ type: 'guess_added', record: rec(3, 'crew', { tier: 'crack', tumbler: 2 }) });
+    crack(2, null);
+    expect(t.events.map((e) => e.type)).toEqual(['guess', 'tumbler', 'guess', 'cracked', 'guess', 'tumbler']);
+    expect(t.store.getState().lock?.crackedAt).toBe(99);
+    for (let i = 0; i < 2; i++) t.rt().onMessage({ type: 'lock_closed', status: 'cracked', codes: [[0, 0, 0, 0]] });
+    expect(t.events.map((e) => e.type).slice(6)).toEqual(['closed']);
+    expect(t.store.getState().lock?.status).toBe('cracked');
+    t.store.stop();
+  });
+
+  it('judges a winning guess against the lock it opened', async () => {
+    const t = setup();
+    t.server.lock = { ...baseLock, total: 15, remaining: 3 };
+    t.store.start();
+    await settle();
+    const mine = rec(1, 'me', { tier: 'crack', remainingAfter: 1 });
+    t.transport.guess.mockResolvedValue({ ok: true, record: mine, lock: { ...baseLock, guessCount: 1, tumbler: 1, total: 12, remaining: 12 }, viewer });
+    await t.store.submit(mine.guess);
+    t.store.release();
+    expect(t.events[0]).toMatchObject({ type: 'guess', total: 15, remaining: 1 });
+    expect(t.events[1]).toMatchObject({ type: 'tumbler', mine: true });
+    t.store.stop();
+  });
+
+  it('remembers that the result was posted, and not when it failed', async () => {
+    const t = setup();
+    t.store.start();
+    await settle();
+    t.transport.comment.mockResolvedValueOnce(false);
+    expect(await t.store.comment()).toBe(false);
+    expect(t.store.getState().viewer?.commented).toBe(false);
+    expect(await t.store.comment()).toBe(true);
+    expect(t.store.getState().viewer?.commented).toBe(true);
     t.store.stop();
   });
 
@@ -136,7 +175,7 @@ describe('PracticeStore', () => {
     expect(first).toMatchObject({ feedback: { exact: 0, close: 0 }, wasted: false });
     const wasted = await go([0, 1, 4, 1]);
     expect(wasted?.wasted).toBe(true);
-    expect(coach(wasted!, [first!])).toContain('Guess 1');
+    expect(coach(wasted!, evidenceFor(s.getState().lock!, [first!]))).toContain('Guess 1');
     expect(s.hint()).not.toBeNull();
     expect((await go([3, 1, 4, 1]))?.tier).toBe('crack');
     expect(s.getState().lock?.status).toBe('cracked');

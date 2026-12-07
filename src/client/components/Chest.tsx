@@ -16,7 +16,7 @@ const CUES: Record<ChestState, Cue[]> = {
 
 const REDUCED: Partial<Record<ChestState, Cue[]>> = { charge: CUES.closed, slam: CUES.closed, open: CUES.opened };
 
-export function Chest({ state, hidden }: { state: ChestState; hidden: boolean }) {
+export function Chest({ state }: { state: ChestState }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const player = useRef<ClipPlayer | null>(null);
 
@@ -31,7 +31,7 @@ export function Chest({ state, hidden }: { state: ChestState; hidden: boolean })
   }, [state]);
 
   return (
-    <div className={`chest chest-${state} ${hidden ? 'away' : ''}`} aria-hidden="true">
+    <div className={`chest chest-${state}`} aria-hidden="true">
       <canvas ref={canvas} />
     </div>
   );

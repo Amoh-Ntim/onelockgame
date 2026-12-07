@@ -13,9 +13,13 @@ export const keys = {
   tried: (postId: string) => `lock:${postId}:tried`,
   /** userId -> guesses used. */
   used: (postId: string) => `lock:${postId}:used`,
+  /** userId -> 1 once they have posted today's result as a comment. */
+  commented: (postId: string) => `lock:${postId}:commented`,
   streak: (userId: string) => `user:${userId}:streak`,
   currentLock: 'sub:current',
   lockCount: 'sub:lockCount',
+  /** CrewHistory as JSON. */
+  crew: 'sub:crew',
   /** Once-only markers. */
   flags: 'sub:flags',
 } as const;

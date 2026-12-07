@@ -257,7 +257,11 @@ const meta = {};
 let total = 0;
 const report = [];
 
+/** Drawn with a chest of another design, or in a style that jars with the rest. */
+const LEFT_OUT = new Set(['captain.pat-chest', 'captain.hug-chest', 'captain.sit-chest', 'captain.drum-fingers', 'captain.blink']);
+
 for (const clip of manifest.clips) {
+  if (LEFT_OUT.has(clip.id)) continue;
   if (!sheets.has(clip.source)) sheets.set(clip.source, await cutSheet(clip.source));
   const sheet = sheets.get(clip.source);
   const frames = clip.sourceRects.map((r) => cutFrame(sheet, r, clip.id));

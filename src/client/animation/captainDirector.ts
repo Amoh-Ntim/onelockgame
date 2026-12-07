@@ -5,6 +5,7 @@ import type { ChestState } from '../components/Chest.tsx';
 import type { ParrotPose } from '../components/Parrot.tsx';
 import type { GameEvent } from '../hooks/gameStore.ts';
 import { coach } from '../practice/practiceEngine.ts';
+import { evidenceFor } from '../../shared/rules.ts';
 import { type CaptainActor, type Focus, type ReactionName, type Resting, TOSS_RELEASE } from './captainActor.ts';
 import type { StageEffects } from './effects.ts';
 import { wait } from './spring.ts';
@@ -14,15 +15,15 @@ export type Show = {
   squawk: string | null;
   parrot: ParrotPose;
   chest: ChestState;
-  /** The captain is busy with a chest drawn into his own clip. */
-  chestAway: boolean;
   /** A streak medal is hanging on stage. */
   medal: boolean;
   /** Name on the winner's flag, once it unfurls. */
   flag: string | null;
   tension: number;
-  /** Goes true when the closing act is over and the results may appear. */
+  /** Goes true when the day's closing act is over. */
   finished: boolean;
+  /** Goes true when he has said goodbye to a player who is out of guesses. */
+  farewell: boolean;
 };
 
 type Act = { priority: number; run: () => Promise<void> };
@@ -44,7 +45,7 @@ const PARROT: Record<Exclude<ReactionTier, 'crack'>, ParrotPose> = {
 };
 
 const GREETING: Record<Mood, string[]> = {
-  smug: ['Three guesses each. I only need you all to be wrong.', "Finest lock on the coast. Go on, then."],
+  smug: ["Three guesses each. I only need you all to be wrong.", 'That parrot tells you lies. Mostly.'],
   alert: ['You lot have been busy. Show me what you have.', "Hmm. Someone's been taking notes."],
   nervous: ["Is it warm out here? It's warm out here.", "You're getting close. I don't care for it."],
   sweating: ['Nothing to see here! Move along!', "Whoever's counting codes, kindly stop."],
@@ -90,11 +91,16 @@ export class CaptainDirector {
   private squawkTimer: ReturnType<typeof setTimeout> | undefined;
   private parrotTimer: ReturnType<typeof setTimeout> | undefined;
   private history: GuessRecord[] = [];
+  private lock: LockPublicState | null = null;
+  /** The next reaction to the player's own guess explains the answer instead of teasing. */
+  private coachNext = false;
+  /** Mid-lesson. Other people's guesses and idle chatter must not talk over it. */
+  private teaching = false;
   private readonly practice: boolean;
 
   constructor(opts: { practice: boolean }) {
     this.practice = opts.practice;
-    this.show = { line: 'Ahoy there! Mind the paintwork.', squawk: null, parrot: 'perched', chest: 'closed', chestAway: false, medal: false, flag: null, tension: 0, finished: false };
+    this.show = { line: 'Ahoy there! Mind the paintwork.', squawk: null, parrot: 'perched', chest: 'closed', medal: false, flag: null, tension: 0, finished: false, farewell: false };
   }
 
   getShow = () => this.show;
@@ -116,8 +122,6 @@ export class CaptainDirector {
     if (!captain) return;
     captain.setTension(this.show.tension, true);
     captain.setResting(this.resting);
-    captain.mayUseChest = () => this.show.chest === 'closed' && !this.show.flag;
-    captain.onComposite = (chestAway) => this.set({ chestAway });
   }
 
   bindStage(stage: HTMLElement | null, effects: StageEffects | null) {
@@ -140,23 +144,30 @@ export class CaptainDirector {
 
   /** Sets the scene for a lock we have just arrived at, with no performance. */
   open(lock: LockPublicState, guesses: GuessRecord[], opts: { outOfGuesses: boolean }) {
+    this.lock = lock;
     this.history = [...guesses];
     this.queue = [];
+    this.teaching = false;
+    this.coachNext = false;
     const tension = lock.status === 'open' ? tensionFor(lock.remaining, lock.total) : lock.status === 'cracked' ? 1 : 0;
-    this.set({ tension, chest: 'closed', chestAway: false, medal: false, flag: null, finished: lock.status !== 'open', parrot: 'perched', squawk: null });
+    const open = lock.crackedAt !== null;
+    this.set({ tension, chest: 'closed', medal: false, flag: null, finished: lock.status !== 'open', farewell: false, parrot: 'perched', squawk: null });
     this.captain?.setTension(tension, true);
     this.rest('mood');
+    if (open) this.set({ chest: 'opened' });
     if (lock.status === 'cracked') {
-      this.set({ chest: 'opened', flag: lock.cracker?.name ?? null });
+      this.set({ flag: lock.cracker?.name ?? null });
       this.rest('beaten');
-      this.say(`Cleaned out, in ${lock.guessCount} guesses. I have had better days.`);
+      this.say(`Cleaned out, ${lock.tumbler} locks deep. I have had better days.`);
     } else if (lock.status === 'held') {
       this.rest('gloating');
-      this.say('Still locked! Better luck tomorrow, my dears.');
+      this.say('Still locked! Better luck next time, my dears.');
     } else if (this.practice) {
       this.say('A practice lock, just us two. Guess as often as you like.');
     } else if (opts.outOfGuesses) {
       this.say("You're out of guesses, but do stay and watch me suffer.");
+    } else if (open) {
+      this.say('So you opened it. You will never find the bottom.');
     } else {
       this.say(this.pick(GREETING[moodFor(tension)]));
     }
@@ -171,6 +182,15 @@ export class CaptainDirector {
 
   handle(e: GameEvent) {
     this.armIdle();
+    if (e.type !== 'guess') this.lock = e.lock;
+    if (this.teaching) {
+      // open() catches up on these when the lesson is over. The player's own guess ends it.
+      if (e.type === 'tumbler' || (e.type === 'guess' && !e.mine)) {
+        if (e.type === 'guess') this.history.push(e.record);
+        return;
+      }
+      this.teaching = false;
+    }
     switch (e.type) {
       case 'guess':
         this.history.push(e.record);
@@ -178,19 +198,28 @@ export class CaptainDirector {
         if (e.record.tier === 'crack') return this.setTension(1);
         return this.enqueue(e.mine ? 3 : e.record.tier === 'keyClue' ? 2 : 1, () => this.playGuess(e));
       case 'tumbler':
-        return this.enqueue(5, () => this.playTumbler(e.mine ? 'You' : (e.player?.name ?? 'Someone')));
+        return this.enqueue(5, () => this.playTumbler(e.mine ? 'You' : (e.player?.name ?? 'Someone'), e.lock));
       case 'cracked':
         this.dropEverything();
         return this.enqueue(9, () => this.playCracked(e.lock));
-      case 'held':
+      case 'closed':
         this.dropEverything();
-        return this.enqueue(9, () => this.playHeld());
+        return this.enqueue(9, () => this.playClosed(e.lock));
     }
+  }
+
+  /** Says a hint in passing. It stays up until the player moves on. */
+  guide(line: string, reaction?: ReactionName) {
+    this.teaching = true;
+    this.coachNext = true;
+    this.say(line);
+    if (reaction) void this.react(reaction);
   }
 
   /** Onboarding: say a line and act it, now, dropping whatever came before. */
   teach(line: string, reaction: ReactionName) {
     this.queue = [];
+    this.teaching = true;
     this.say(line);
     void this.react(reaction);
   }
@@ -199,6 +228,7 @@ export class CaptainDirector {
     this.enqueue(4, async () => {
       this.say('That was your last guess. Come back tomorrow, matey!');
       await this.react('bye');
+      this.set({ farewell: true });
     });
   }
 
@@ -231,27 +261,42 @@ export class CaptainDirector {
     if (tier !== 'decent') this.parrot(PARROT[tier], tier === 'keyClue' ? 2500 : 1600);
     if (tier === 'keyClue') this.effects?.shake(this.stage, 5);
     if (tier === 'strong' || tier === 'keyClue') this.flashChest();
-    const line = this.practice
-      ? coach(record, this.history.filter((r) => r.id < record.id))
-      : this.pick((mine ? MINE : THEIRS)[tier]).replace('{name}', record.player.name);
+    const explain = this.practice || (mine && this.coachNext);
+    if (mine) this.coachNext = false;
+    const line =
+      explain && this.lock
+        ? coach(record, evidenceFor(this.lock, this.history, record.tumbler, record.id))
+        : this.pick((mine ? MINE : THEIRS)[tier]).replace('{name}', record.player.name);
     this.say(line);
     await this.react(REACTION[tier]);
     this.captain?.setFocus('player');
   }
 
-  private async playTumbler(name: string) {
-    this.set({ chest: 'slam' });
+  private async playTumbler(name: string, lock: LockPublicState) {
+    const deep = lock.crackedAt !== null;
     const box = this.chestBox();
-    if (box) this.effects?.sparkle(box.x, box.y, 18);
+    if (deep) {
+      // The chest stands open already: a spill of coins instead of a slam.
+      if (box) this.effects?.coins(box.x, box.y, 16, 0.75);
+    } else {
+      this.set({ chest: 'slam' });
+      if (box) this.effects?.sparkle(box.x, box.y, 18);
+    }
     this.parrot('startled', 1600);
-    this.say(`${name} opened a lock! Never mind. There's another behind it.`);
+    const left = lock.difficulty.goal - lock.tumbler;
+    this.say(
+      deep
+        ? `${name} opened another! ${lock.tumbler} deep. How far down does this thing go?`
+        : `${name} opened a lock! ${left === 1 ? 'Only one left' : `Still ${left} to go`}, though.`,
+    );
     const gasp = this.react('gasp');
     // The lid hits the box.
     await wait(760);
-    this.effects?.shake(this.stage, 7);
+    this.effects?.shake(this.stage, deep ? 4 : 7);
     await gasp;
     if (this.show.chest === 'slam') this.set({ chest: 'closed' });
-    this.setTension(0);
+    if (lock.clues.length) this.say('And there goes the parrot again, telling you everything.');
+    this.setTension(tensionFor(lock.remaining, lock.total));
   }
 
   private async playCracked(lock: LockPublicState) {
@@ -287,16 +332,29 @@ export class CaptainDirector {
     const stage = this.stage?.getBoundingClientRect();
     if (stage) this.effects?.toss(stage.left + stage.width * 0.48, stage.top + stage.height * 0.35);
     await toss;
-    this.set({ finished: true });
+    if (solo) return this.set({ finished: true });
+    // The gold is out, but the day goes on.
+    this.set({ flag: null });
+    this.rest('mood');
+    this.parrot('squawk', 1600);
+    this.say("Keep it! There's a false bottom, and you'll never get past that.");
+    this.setTension(tensionFor(lock.remaining, lock.total));
+    await this.react('wag');
   }
 
-  private async playHeld() {
-    this.setTension(0);
-    this.rest('gloating');
-    this.parrot('squawk', 2600);
-    this.say('Time! Still locked! Still rich!');
-    await this.react('jig');
-    this.say('Better luck tomorrow, my dears.');
+  private async playClosed(lock: LockPublicState) {
+    if (lock.status === 'cracked') {
+      this.rest('beaten');
+      this.say(`Time! You got ${lock.tumbler} locks deep. My compliments, the lot of you.`);
+      await this.react('tip');
+    } else {
+      this.setTension(0);
+      this.rest('gloating');
+      this.parrot('squawk', 2600);
+      this.say('Time! Still locked! Still rich!');
+      await this.react('jig');
+      this.say('Better luck next time, my dears.');
+    }
     this.set({ finished: true });
   }
 
@@ -392,7 +450,7 @@ export class CaptainDirector {
   }
 
   private async idle() {
-    if (this.stopped || this.running || this.resting !== 'mood') return;
+    if (this.stopped || this.running || this.teaching || this.resting !== 'mood') return;
     const mood = moodFor(this.show.tension);
     this.captain?.setFocus('player');
     this.parrot('preening', 2200);

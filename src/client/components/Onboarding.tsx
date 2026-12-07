@@ -5,9 +5,9 @@ import { Strip } from './Strip.tsx';
 
 const BEATS = [
   {
-    line: "My chest. My code. And you lot have three guesses each to open it.",
-    title: 'One chest, one code, everybody guessing',
-    body: 'Every guess goes on a shared board. Read what others tried, then make yours count.',
+    line: 'My chest. My codes. And you lot have three guesses each to open it.',
+    title: 'One chest, and the whole crew on it',
+    body: 'My parrot leaks a few clues, and every guess goes on a shared board. Read it, then make yours count.',
     react: 'wag',
   },
   {
@@ -24,8 +24,8 @@ const BEATS = [
   },
 ] as const;
 
-/** Three beats, taught by the captain himself, then a choice of locks. */
-export function Onboarding({ director, onPlay, onPractice }: { director: CaptainDirector; onPlay: () => void; onPractice: () => void }) {
+/** The tour, on request: three beats, taught by the captain himself. */
+export function Onboarding({ director, onDone }: { director: CaptainDirector; onDone: () => void }) {
   const [beat, setBeat] = useState(0);
   const b = BEATS[beat]!;
   const last = beat === BEATS.length - 1;
@@ -36,7 +36,7 @@ export function Onboarding({ director, onPlay, onPractice }: { director: Captain
   };
 
   return (
-    <section className="onboarding panel" aria-label="How to play">
+    <section className="onboarding panel" aria-label="Captain's tour">
       <div className="beat" key={beat}>
         <h2>{b.title}</h2>
         {beat === 0 && (
@@ -55,13 +55,10 @@ export function Onboarding({ director, onPlay, onPractice }: { director: Captain
           ))}
         </span>
         {last ? (
-          <>
-            <button type="button" className="btn ghost" onClick={onPractice}>Practice first</button>
-            <button type="button" className="btn" onClick={onPlay}>Play today's lock</button>
-          </>
+          <button type="button" className="btn" onClick={onDone}>Back to the lock</button>
         ) : (
           <>
-            <button type="button" className="btn ghost" onClick={onPlay}>Skip</button>
+            <button type="button" className="btn ghost" onClick={onDone}>Exit tour</button>
             <button type="button" className="btn" onClick={() => go(beat + 1)}>Next</button>
           </>
         )}

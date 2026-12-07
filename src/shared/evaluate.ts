@@ -1,4 +1,4 @@
-import type { Code, Feedback, GuessRecord } from './types.ts';
+import type { Code, Feedback } from './types.ts';
 
 const MAX_SYMBOLS = 8;
 
@@ -26,12 +26,9 @@ export const sameFeedback = (a: Feedback, b: Feedback) => a.exact === b.exact &&
 export const sameCode = (a: Code, b: Code) => a.length === b.length && a.every((s, i) => s === b[i]);
 
 /**
- * The earliest guess on the same tumbler that already ruled this one out, if any.
- * If `guess` were the code, every earlier guess would have scored exactly what it scored.
+ * The first piece of evidence that rules `guess` out, if any. If `guess` were the code, every
+ * answered code would have scored exactly what it scored.
  */
-export function findContradiction(guess: Code, tumbler: number, earlier: GuessRecord[]): GuessRecord | null {
-  for (const r of earlier) {
-    if (r.tumbler === tumbler && !sameFeedback(evaluateGuess(guess, r.guess), r.feedback)) return r;
-  }
-  return null;
+export function findContradiction<E extends { guess: Code; feedback: Feedback }>(guess: Code, evidence: readonly E[]): E | null {
+  return evidence.find((e) => !sameFeedback(evaluateGuess(guess, e.guess), e.feedback)) ?? null;
 }

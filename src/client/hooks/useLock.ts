@@ -66,7 +66,15 @@ export class LockStore extends BaseStore implements GameStore {
       const known = this.state.lock?.postId === data.lock.postId ? this.lastId() : 0;
       // Never step backwards if realtime got ahead of this response.
       const stale = known > data.lock.guessCount;
-      const rest = { phase: 'ready' as const, viewer: data.viewer, next: data.next, skew: data.serverNow - Date.now() };
+      const rest = {
+        phase: 'ready' as const,
+        viewer: data.viewer,
+        next: data.next,
+        crew: data.crew,
+        subreddit: data.subreddit,
+        newer: data.newer,
+        skew: data.serverNow - Date.now(),
+      };
       if (stale) this.set(rest);
       else if (known === 0) this.set({ ...rest, lock: data.lock, guesses: data.guesses });
       else this.advance(data.lock, data.guesses.filter((g) => g.id > known), rest);
@@ -155,20 +163,39 @@ export class LockStore extends BaseStore implements GameStore {
         this.advance(withGuess(lock, record), [record]);
         return;
       }
-      case 'tumbler_cracked':
+      case 'tumbler_cracked': {
         if (msg.tumbler !== lock.tumbler || lock.status !== 'open') return;
-        this.advance({ ...lock, tumbler: lock.tumbler + 1, remaining: lock.total, revealed: [...lock.revealed, msg.code] }, []);
-        return;
-      case 'chest_cracked':
-        if (lock.status !== 'open') return;
+        const { clues, total } = msg.next;
         this.advance(
-          { ...lock, status: 'cracked', cracker: msg.cracker, keyClue: msg.keyClue, crackedAt: msg.crackedAt, guessCount: msg.totalGuesses, revealed: msg.codes },
+          {
+            ...lock,
+            tumbler: lock.tumbler + 1,
+            clues,
+            total,
+            remaining: total,
+            revealed: [...lock.revealed, msg.code],
+            ...(msg.crackedAt !== null && { crackedAt: msg.crackedAt, cracker: msg.player }),
+          },
           [],
         );
         return;
-      case 'lock_held':
-        if (lock.status === 'open') this.advance({ ...lock, status: 'held', revealed: msg.codes }, []);
+      }
+      case 'lock_closed':
+        if (lock.status !== 'open') return;
+        this.advance({ ...lock, status: msg.status, revealed: msg.codes }, []);
+        // For the next chest's post and the crew's record.
+        void this.load();
     }
+  }
+
+  async comment() {
+    const ok = (await this.transport?.comment()) ?? false;
+    if (ok && this.state.viewer) this.set({ viewer: { ...this.state.viewer, commented: true } });
+    return ok;
+  }
+
+  async join() {
+    return (await this.transport?.join()) ?? false;
   }
 }
 

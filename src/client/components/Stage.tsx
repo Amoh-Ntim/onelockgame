@@ -31,7 +31,7 @@ export function Stage({ director, children }: { director: CaptainDirector; child
       <div className="stage" ref={stage}>
         <Backdrop tension={show.tension} />
         <Captain director={director} />
-        <Chest state={show.chest} hidden={show.chestAway} />
+        <Chest state={show.chest} />
         <Parrot pose={show.parrot} />
         {show.medal && <Strip clip="items.medal-drop" play="loop" ms={900} className="medal" />}
         {show.squawk && (

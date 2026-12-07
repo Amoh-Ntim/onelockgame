@@ -21,7 +21,11 @@
     "redis": true,
     "realtime": true,
     "reddit": {
-      "enable": true
+      "enable": true,
+      "asUser": [
+        "SUBMIT_COMMENT",
+        "SUBSCRIBE_TO_SUBREDDIT"
+      ]
     }
   },
   "menu": {
@@ -44,5 +48,13 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "npm run build"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily": {
+        "endpoint": "/internal/scheduler/daily",
+        "cron": "1,11,21,31,41,51 * * * *"
+      }
+    }
   }
 }

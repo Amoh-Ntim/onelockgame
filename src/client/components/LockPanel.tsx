@@ -3,13 +3,13 @@ import type { CaptainDirector } from '../animation/captainDirector.ts';
 import { wait } from '../animation/spring.ts';
 import { promptLogin } from '../api/platform.ts';
 import type { GameState, GameStore } from '../hooks/gameStore.ts';
-import { useCountdown } from '../hooks/useCountdown.ts';
 import { prefersReducedMotion } from '../hooks/useReducedMotion.ts';
 import { findContradiction, sameCode } from '../../shared/evaluate.ts';
 import { ruledOut } from '../../shared/reactions.ts';
+import { type Evidence, evidenceFor } from '../../shared/rules.ts';
 import type { GuessRecord } from '../../shared/types.ts';
 import { type Draft, Lock } from './Lock.tsx';
-import { bestGuess } from './ResultsCard.tsx';
+import { Spectate } from './Spectate.tsx';
 import { SymbolPicker } from './SymbolPicker.tsx';
 import { TumblerReveal } from './TumblerReveal.tsx';
 
@@ -25,18 +25,23 @@ type Props = {
   director: CaptainDirector;
   draft: Draft;
   setDraft: (d: Draft) => void;
-  onMark: (id: number) => void;
+  onMark: (key: string) => void;
   onBusy: (busy: boolean) => void;
-  onPractice: () => void;
+  onResults: () => void;
+  /** The captain has said goodbye, so there is nothing left to show here. */
+  over: boolean;
+  /** The player's own guess has been answered. */
+  onAnswered: () => void;
   hint: (() => number[] | null) | null;
 };
 
 /** Compose a guess, send it, watch the pins answer. */
-export function LockPanel({ store, state, director, draft, setDraft, onMark, onBusy, onPractice, hint }: Props) {
+export function LockPanel({ store, state, director, draft, setDraft, onMark, onBusy, onResults, over, onAnswered, hint }: Props) {
   const lock = state.lock!;
   const { viewer, guesses } = state;
   const { slots, symbols } = lock.difficulty;
-  const [active, setActive] = useState(0);
+  // Coming back to a half-made code, carry on at the first empty slot.
+  const [active, setActive] = useState(() => Math.max(0, draft.indexOf(null)));
   const [phase, setPhase] = useState<Phase>({ name: 'compose' });
   const [notice, setNotice] = useState('');
   const alive = useRef(true);
@@ -49,7 +54,8 @@ export function LockPanel({ store, state, director, draft, setDraft, onMark, onB
 
   const left = viewer ? Math.max(0, viewer.guessesMax - viewer.guessesUsed) : 0;
   const full = draft.every((s) => s !== null);
-  const duplicate = full && guesses.find((g) => g.tumbler === lock.tumbler && sameCode(g.guess, draft as number[]));
+  const evidence = evidenceFor(lock, guesses);
+  const duplicate = full ? evidence.find((e) => sameCode(e.guess, draft as number[])) : undefined;
   const composing = phase.name === 'compose';
 
   const pick = (s: number) => {
@@ -116,6 +122,7 @@ export function LockPanel({ store, state, director, draft, setDraft, onMark, onB
     onBusy(false);
     if (!alive.current) return;
     setPhase({ name: 'result', record, shown: pins });
+    onAnswered();
     const { viewer: v } = res;
     if (store.mode === 'daily' && res.lock.status === 'open') {
       if (v.guessesUsed === 1 && STREAK_MILESTONES.includes(v.streak.current)) director.streak(v.streak.current);
@@ -143,8 +150,8 @@ export function LockPanel({ store, state, director, draft, setDraft, onMark, onB
   }, [symbols]);
 
   // ---- nothing left to guess --------------------------------------------------
-  if (composing && lock.status === 'open' && viewer && left === 0)
-    return <Spectate state={state} onPractice={onPractice} onMark={onMark} />;
+  if ((composing || (over && phase.name === 'result')) && lock.status === 'open' && viewer && left === 0)
+    return <Spectate state={state} onResults={onResults} />;
 
   const record = phase.name === 'reveal' || phase.name === 'result' ? phase.record : null;
   const shownCode: Draft = record ? record.guess : draft;
@@ -181,11 +188,11 @@ export function LockPanel({ store, state, director, draft, setDraft, onMark, onB
         <div className="outcome">
           <TumblerReveal feedback={record.feedback} slots={slots} shown={phase.name === 'reveal' ? phase.shown : slots} opened={phase.name === 'result' && record.tier === 'crack'} />
           <div className="outcome-text" role="status" key={phase.name}>
-            {phase.name === 'result' && <Outcome record={record} guesses={guesses} slots={slots} onMark={onMark} />}
+            {phase.name === 'result' && <Outcome record={record} known={evidenceFor(lock, guesses, record.tumbler, record.id)} slots={slots} onMark={onMark} />}
           </div>
           {phase.name === 'result' && lock.status === 'open' && (
             <button type="button" className="btn" onClick={compose} autoFocus>
-              {store.mode === 'practice' ? 'Guess again' : left > 0 ? `Guess again (${left} left)` : 'Watch the crew'}
+              {record.tier === 'crack' && left > 0 ? 'Next lock' : store.mode === 'practice' ? 'Guess again' : left > 0 ? `Guess again (${left} left)` : 'Done'}
             </button>
           )}
         </div>
@@ -194,7 +201,7 @@ export function LockPanel({ store, state, director, draft, setDraft, onMark, onB
           <SymbolPicker symbols={symbols} disabled={!composing} onPick={pick} />
           <div className="try-row">
             <p className="notice" role="status">
-              {notice || (duplicate ? `${duplicate.player.name === viewer?.name ? 'You' : duplicate.player.name} already tried that (guess ${duplicate.id}).` : '')}
+              {notice || (duplicate ? `Already on the board: ${duplicate.label.toLowerCase()}.` : '')}
             </p>
             {hint && (
               <button
@@ -226,21 +233,21 @@ export function LockPanel({ store, state, director, draft, setDraft, onMark, onB
   );
 }
 
-function Outcome({ record, guesses, slots, onMark }: { record: GuessRecord; guesses: GuessRecord[]; slots: number; onMark: (id: number) => void }) {
+function Outcome({ record, known, slots, onMark }: { record: GuessRecord; known: Evidence[]; slots: number; onMark: (key: string) => void }) {
   const { exact, close } = record.feedback;
   if (exact === slots) return <p><b>It opens!</b></p>;
   const answer = exact + close === 0 ? 'Nothing at all.' : `${exact} exact, ${close} close.`;
   if (record.wasted) {
-    const c = findContradiction(record.guess, record.tumbler, guesses.filter((g) => g.id < record.id));
+    const c = findContradiction(record.guess, known);
     return (
       <p>
         <b>{answer}</b>{' '}
         {c ? (
           <>
-            This couldn't be the code. <button type="button" className="link" onClick={() => onMark(c.id)}>Guess {c.id}</button> had ruled it out.
+            This couldn't be the code. <button type="button" className="link" onClick={() => onMark(c.key)}>{c.label}</button> had ruled it out.
           </>
         ) : (
-          'Earlier guesses had already ruled it out.'
+          'The board had already ruled it out.'
         )}
         {record.remainingAfter < record.remainingBefore && ` Still, it cut ${ruledOut(record.remainingBefore, record.remainingAfter)} of what was left.`}
       </p>
@@ -251,28 +258,5 @@ function Outcome({ record, guesses, slots, onMark }: { record: GuessRecord; gues
     <p>
       <b>{answer}</b> {record.isKeyClue ? 'Best clue of the day: it' : 'It'} ruled out {share} of what was left.
     </p>
-  );
-}
-
-function Spectate({ state, onPractice, onMark }: { state: GameState; onPractice: () => void; onMark: (id: number) => void }) {
-  const { next, skew, viewer, guesses } = state;
-  const countdown = useCountdown(next?.opensAt ?? null, skew);
-  const best = bestGuess(guesses, viewer!.name);
-  return (
-    <div className="spectate">
-      <p>
-        <b>That's your three for today.</b> The board is still live, so stay and watch the captain squirm.
-      </p>
-      {best && (
-        <p className="spectate-best">
-          Your best: <button type="button" className="link" onClick={() => onMark(best.id)}>guess {best.id}</button> ruled out{' '}
-          {ruledOut(best.remainingBefore, best.remainingAfter)}.
-        </p>
-      )}
-      <div className="try-row">
-        {countdown && <p className="notice">Next lock in <b>{countdown}</b></p>}
-        <button type="button" className="btn" onClick={onPractice}>Practice lock</button>
-      </div>
-    </div>
   );
 }

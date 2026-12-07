@@ -1,10 +1,12 @@
-/** "Possibilities left", rolling like an odometer. Goes red and rattles under 10. */
+const HOT = 3;
+
+/** "Possibilities left", rolling like an odometer. Goes red and rattles when it is nearly over. */
 export function PossibilityCounter({ value, label = 'possible codes left' }: { value: number; label?: string }) {
   const digits = String(value).split('');
   const n = digits.length;
   return (
-    <div className={`counter ${value < 10 ? 'hot' : ''}`} role="img" aria-label={`${value.toLocaleString('en-US')} ${label}`}>
-      <span className="odometer" key={value < 10 ? `hot-${value}` : 'cool'}>
+    <div className={`counter ${value <= HOT ? 'hot' : ''}`} role="img" aria-label={`${value.toLocaleString('en-US')} ${label}`}>
+      <span className="odometer" key={value <= HOT ? `hot-${value}` : 'cool'}>
         {/* Keyed from the right, so the ones column stays the ones column. */}
         {digits.map((d, i) => {
           const place = n - 1 - i;

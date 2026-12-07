@@ -1,8 +1,20 @@
 import { connectRealtime, disconnectRealtime } from '@devvit/web/client';
-import type { GuessRequest, GuessResponse, InitResponse, RealtimeMessage } from '../../shared/types.ts';
+import type { ActionResponse, GuessRequest, GuessResponse, InitResponse, RealtimeMessage } from '../../shared/types.ts';
 import type { Transport } from './transport.ts';
 
+async function act(path: string): Promise<boolean> {
+  try {
+    const res = await fetch(path, { method: 'POST' });
+    return ((await res.json()) as ActionResponse).ok === true;
+  } catch {
+    return false;
+  }
+}
+
 export const devvitTransport: Transport = {
+  comment: () => act('/api/comment'),
+  join: () => act('/api/join'),
+
   async init() {
     const res = await fetch('/api/init');
     if (!res.ok) throw new Error(`init failed (${res.status})`);

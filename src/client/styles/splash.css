@@ -28,10 +28,10 @@ body.page-splash {
   width: min(42cqw, 54cqh);
 }
 .preview-card {
-  padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 10px 16px calc(8px + env(safe-area-inset-bottom));
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 7px;
   text-align: center;
   background: linear-gradient(var(--walnut-hi), var(--walnut) 40%, var(--walnut-lo));
   border-top: var(--line);
@@ -41,28 +41,56 @@ body.page-splash {
   font: 800 36px/1 var(--display);
   color: var(--brass-hi);
 }
-.preview h1 small {
-  margin-left: 6px;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--cream);
-}
-.preview-stats {
-  min-height: 2.6em;
-  display: grid;
-  align-content: center;
-  font-size: 17px;
-  text-wrap: balance;
-}
-.preview-stats b {
+.preview-date {
+  margin-top: -3px;
+  font-size: 15px;
   font-weight: 800;
 }
-@media (max-height: 380px) {
+.preview-pitch {
+  max-width: 40ch;
+  font-size: 16.5px;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.preview-stats {
+  display: flex;
+  gap: 22px;
+}
+.preview-stats dd {
+  font: 700 24px/1 var(--display);
+  color: var(--brass-hi);
+}
+.preview-stats dt {
+  font-size: 13.5px;
+  color: #e2cda8;
+}
+.preview-foot {
+  display: flex;
+  gap: 14px;
+  font-size: 13.5px;
+  color: #e2cda8;
+}
+@media (max-height: 420px) {
   .preview-card {
     gap: 4px;
-    padding-top: 8px;
+    padding-top: 7px;
   }
   .preview h1 {
-    font-size: 28px;
+    font-size: 27px;
+  }
+  .preview-pitch {
+    font-size: 15px;
+  }
+  .preview-date {
+    font-size: 13.5px;
+  }
+  .preview-foot span:first-child:not(:last-child) {
+    display: none;
+  }
+  .btn.big {
+    min-height: 44px;
+  }
+  .preview-stats dd {
+    font-size: 20px;
   }
 }

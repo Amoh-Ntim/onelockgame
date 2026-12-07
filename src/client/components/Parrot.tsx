@@ -16,7 +16,7 @@ const SCENES: Record<ParrotPose, () => Cue[]> = {
   cackle: () => cues('parrot.cackle', [[0, 160], [1, 130], [2, 170], [3, 150], [2, 150], [3, 150], [2, 170], [4, 160], [5, 260]]),
   'side-eye': () => cues('parrot.side-eye', [[0, 200], [1, 240], [2, 200], [3, 900], [4, 320], [5, 240]]),
   startled: () => cues('parrot.startled', [[1, 150], [2, 150], [3, 260], [2, 130], [3, 320], [4, 220], [5, 260]]),
-  preening: () => cues('parrot.preening', [[0, 220], [1, 240], [2, 220], [3, 220], [2, 220], [3, 240], [4, 420], [5, 300]]),
+  preening: () => cues('parrot.preening', [[0, 220], [2, 300], [4, 260], [2, 340], [4, 420], [5, 300]]),
   // Off the perch, down past the chest, a few frantic beats, and back as if nothing happened.
   falling: () => [
     ...at(cues('parrot.falling', [[0, 120], [1, 240], [2, 170], [3, 190], [4, 220], [5, 260]]), [0, 0], [0, 6], [12, 90], [6, 190], [-30, 170], [-6, 20]),

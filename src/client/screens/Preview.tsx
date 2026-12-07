@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { InitResponse } from '../../shared/types.ts';
 import { tensionFor } from '../../shared/reactions.ts';
+import { locksOpen } from '../../shared/result.ts';
+import { useCountdown } from '../hooks/useCountdown.ts';
 import { CaptainActor } from '../animation/captainActor.ts';
 import { openGame } from '../api/platform.ts';
 import { loadTransport } from '../api/transport.ts';
@@ -13,12 +15,16 @@ const n = (x: number) => x.toLocaleString('en-US');
 /** The post as it looks in the feed: the captain in today's mood, today's numbers, one button. */
 export function Preview() {
   const [data, setData] = useState<InitResponse | null>(null);
+  const loadedAt = useRef(0);
   useEffect(() => {
     let off = false;
     const load = () =>
       loadTransport()
         .then((t) => t.init())
-        .then((d) => !off && setData(d))
+        .then((d) => {
+          loadedAt.current = Date.now();
+          if (!off) setData(d);
+        })
         .catch(() => {});
     void load();
     // Coming back from the game, show what changed.
@@ -31,31 +37,53 @@ export function Preview() {
 
   const lock = data?.lock;
   const tension = !lock ? 0 : lock.status === 'open' ? tensionFor(lock.remaining, lock.total) : lock.status === 'cracked' ? 0.6 : 0;
-  const used = data?.viewer ? data.viewer.guessesMax - data.viewer.guessesUsed : null;
+  const left = data?.viewer ? data.viewer.guessesMax - data.viewer.guessesUsed : null;
+  const countdown = useCountdown(data?.next?.opensAt ?? null, data ? data.serverNow - loadedAt.current : 0);
+  const date = new Date(lock?.openedAt ?? Date.now()).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const streak = data?.viewer?.streak.current ?? 0;
+
+  const stats: [value: string, label: string][] = !lock
+    ? []
+    : [
+        lock.crackedAt !== null ? [n(lock.tumbler), 'locks deep'] : [`${n(lock.tumbler)}/${n(lock.difficulty.goal)}`, 'locks open'],
+        [n(lock.guessCount), lock.guessCount === 1 ? 'guess' : 'guesses'],
+        ...(streak > 0 ? [[n(streak), 'day streak'] as [string, string]] : data!.crew.record > 0 ? [[n(data!.crew.record), 'crew record'] as [string, string]] : []),
+      ];
 
   return (
     <main className="preview">
       <div className="preview-scene">
-      <Backdrop tension={tension} />
-      <PreviewCaptain tension={tension} resting={lock?.status === 'cracked' ? 'beaten' : lock?.status === 'held' ? 'gloating' : 'mood'} />
-      <Strip clip="items.chest-open" frame={lock?.status === 'cracked' ? 5 : 0} className="preview-chest" />
+        <Backdrop tension={tension} />
+        <PreviewCaptain tension={tension} resting={lock?.status === 'cracked' ? 'beaten' : lock?.status === 'held' ? 'gloating' : 'mood'} />
+        <Strip clip="items.chest-open" frame={lock && lock.crackedAt !== null ? 5 : 0} className="preview-chest" />
       </div>
       <div className="preview-card">
-        <h1>One Lock <small>The Captain's Chest</small></h1>
-        <p className="preview-stats"><span>
-          {!lock ? (
-            'Three guesses each. One chest between all of you.'
-          ) : lock.status === 'cracked' ? (
-            <>Lock #{lock.number} was cracked by <b>u/{lock.cracker?.name ?? 'someone'}</b> in {lock.guessCount} guesses</>
-          ) : lock.status === 'held' ? (
-            <>Lock #{lock.number} held. The captain won this one.</>
-          ) : (
-            <>Lock #{lock.number}: <b>{n(lock.remaining)}</b> possible {lock.remaining === 1 ? 'code' : 'codes'} left after <b>{n(lock.guessCount)}</b> {lock.guessCount === 1 ? 'guess' : 'guesses'}</>
-          )}
-        </span></p>
+        <h1>Captain's Chest</h1>
+        <p className="preview-date">{lock ? `Chest #${lock.number}, ${date}` : date}</p>
+        <p className="preview-pitch">
+          {lock && lock.status !== 'open'
+            ? lock.status === 'cracked'
+              ? `Cracked by u/${lock.cracker?.name ?? 'someone'}. The crew got ${locksOpen(lock)}.`
+              : `The captain kept his gold: ${locksOpen(lock)}.`
+            : 'One chest, and the whole subreddit cracks it together. Three guesses each, every clue shared.'}
+        </p>
+        {stats.length > 0 && (
+          <dl className="preview-stats">
+            {stats.map(([value, label]) => (
+              <div key={label}>
+                <dd>{value}</dd>
+                <dt>{label}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
         <button type="button" className="btn big" onClick={(e) => openGame(e.nativeEvent)}>
-          {!lock || lock.status === 'open' ? (used === 0 ? 'Watch the board' : 'Play') : 'See results'}
+          {lock && lock.status !== 'open' ? 'See how it went' : left === 0 ? 'Watch the board' : 'Play'}
         </button>
+        <p className="preview-foot">
+          {countdown && <span>New chest in {countdown}</span>}
+          <span>by u/AmohNtim</span>
+        </p>
       </div>
     </main>
   );
@@ -69,8 +97,6 @@ function PreviewCaptain({ tension, resting }: { tension: number; resting: 'mood'
   const reduced = useReducedMotion();
   useEffect(() => {
     const a = new CaptainActor(canvas.current!, () => setReady(true), { preload: false });
-    // The feed has its own still chest, so no acts that bring another.
-    a.mayUseChest = () => false;
     actor.current = a;
     return () => a.destroy();
   }, []);

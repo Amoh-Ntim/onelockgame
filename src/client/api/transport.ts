@@ -10,6 +10,9 @@ export type RealtimeHandlers = {
 export interface Transport {
   init(): Promise<InitResponse>;
   guess(tumbler: number, guess: Code): Promise<GuessResponse>;
+  /** Posts the player's result as a comment, in their name. */
+  comment(): Promise<boolean>;
+  join(): Promise<boolean>;
   connect(channel: string, handlers: RealtimeHandlers): () => void;
 }
 

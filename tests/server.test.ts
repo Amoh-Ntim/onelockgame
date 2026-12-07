@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { submitGuess } from '../src/server/core/guesses.ts';
-import { channelFor, createLock, readGuesses, readInit, readLock, type UserRef } from '../src/server/core/locks.ts';
+import { channelFor, createLock, decodeCode, readCrew, readGuesses, readInit, readLock, type UserRef } from '../src/server/core/locks.ts';
 import { closingTime, DAY, extendStreak, gameDay, HOUR, liveStreak, NO_STREAK } from '../src/server/core/rules.ts';
 import { CandidateSet } from '../src/shared/candidates.ts';
 import { evaluateGuess } from '../src/shared/evaluate.ts';
@@ -9,19 +9,26 @@ import { type Clash, FakeRedis } from './fakeRedis.ts';
 
 const P = 't3_abc';
 const T0 = Date.UTC(2026, 10, 25, 12); // noon UTC
-const EASY: Difficulty = { slots: 4, symbols: 6, tumblers: 1 };
+// startCodes = every code: no parrot clues, so boards are predictable.
+const EASY: Difficulty = { slots: 4, symbols: 6, goal: 1, startCodes: 1296 };
+const seeded = (seed: number) => (n: number) => {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return Math.floor((seed / 2 ** 32) * n);
+};
 const user = (n: number | string): UserRef => ({ id: `t2_${n}`, name: `player${n}`, snoovatarUrl: null });
 
 async function setup(opts: { clash?: Clash; difficulty?: Difficulty; codes?: Code[] } = {}) {
   const redis = new FakeRedis(opts.clash);
   const { db } = redis;
-  const flat = (opts.codes ?? [[3, 1, 4, 1]]).flat();
-  let i = 0;
-  await createLock(db, { postId: P, number: 1, difficulty: opts.difficulty ?? EASY, openedAt: T0, closesAt: T0 + DAY, pick: () => flat[i++]! });
+  const codes = opts.codes ?? [[3, 1, 4, 1]];
+  const pick = seeded(7);
+  await createLock(db, { postId: P, number: 1, difficulty: opts.difficulty ?? EASY, openedAt: T0, closesAt: T0 + DAY, pick, code: codes[0]! });
   let clock = T0 + HOUR;
   const guess = (u: UserRef, code: unknown, tumbler: unknown = 0) =>
-    submitGuess(db, { postId: P, user: u, body: { tumbler, guess: code }, now: () => clock, backoff: () => 0 });
-  return { redis, db, guess, at: (t: number) => (clock = t) };
+    submitGuess(db, { postId: P, user: u, body: { tumbler, guess: code }, now: () => clock, backoff: () => 0, pick });
+  /** What the server knows and the client must not. */
+  const secret = async () => decodeCode((await db.hGet(`lock:${P}:codes`, String((await readLock(db, P))!.tumbler)))!);
+  return { redis, db, guess, secret, at: (t: number) => (clock = t) };
 }
 
 const ok = (r: GuessResponse) => {
@@ -53,7 +60,7 @@ describe('a guess', () => {
     const t = await setup();
     const { response, broadcast } = await t.guess(user(1), [0, 0, 2, 2]);
     const r = ok(response);
-    expect(r.record).toMatchObject({ id: 1, feedback: { exact: 0, close: 0 }, remainingBefore: 1296, remainingAfter: 256, wasted: false, isKeyClue: true });
+    expect(r.record).toMatchObject({ id: 1, feedback: { exact: 0, close: 0 }, remainingBefore: 1296, remainingAfter: 256, wasted: false, isKeyClue: false });
     expect(r.viewer).toMatchObject({ guessesUsed: 1, guessesMax: 3, streak: { current: 1, best: 1 } });
     expect(broadcast.map((m) => m.type)).toEqual(['guess_added']);
     await checkConsistent(t.db, [3, 1, 4, 1]);
@@ -65,15 +72,15 @@ describe('a guess', () => {
     expect(ok((await t.guess(user(2), [0, 1, 4, 1])).response).record).toMatchObject({ wasted: true, tier: 'wasted', isKeyClue: false });
   });
 
-  it('keeps the Key Clue with the earlier guess on a tie', async () => {
+  it('gives the Key Clue to the sharpest guess, never the opening one, and not for little', async () => {
     const t = await setup({ codes: [[5, 5, 5, 5]] });
-    ok((await t.guess(user(1), [0, 0, 1, 1])).response); // 1296 -> 256
-    const key = (await readLock(t.db, P))!.keyClue!;
-    expect(key).toMatchObject({ guessId: 1, before: 1296, after: 256 });
-    for (const [n, g] of [[2, [2, 2, 3, 3]], [3, [4, 4, 4, 5]]] as const) ok((await t.guess(user(n), [...g])).response);
-    const best = Math.max(...(await readGuesses(t.db, P)).filter((g) => !g.wasted).map((g) => 1 - g.remainingAfter / g.remainingBefore));
-    const now = (await readLock(t.db, P))!.keyClue!;
-    expect(1 - now.after / now.before).toBe(best);
+    ok((await t.guess(user(1), [0, 0, 1, 1])).response); // the biggest cut there is, but first
+    expect((await readLock(t.db, P))!.keyClue).toBeNull();
+    for (const [n, g] of [[2, [2, 2, 3, 3]], [3, [4, 4, 4, 5]], [4, [5, 5, 4, 5]]] as const) await t.guess(user(n), [...g]);
+    const rivals = (await readGuesses(t.db, P)).slice(1).filter((g) => !g.wasted && g.tier !== 'crack' && 1 - g.remainingAfter / g.remainingBefore >= 0.7);
+    const best = rivals.sort((a, b) => a.remainingAfter / a.remainingBefore - b.remainingAfter / b.remainingBefore)[0];
+    expect((await readLock(t.db, P))!.keyClue?.guessId).toBe(best?.id);
+    expect(best).toBeDefined();
   });
 
   it.each([
@@ -107,26 +114,49 @@ describe('a guess', () => {
 });
 
 describe('cracking', () => {
-  it('opens tumblers in order, then the chest, then refuses', async () => {
-    const t = await setup({ difficulty: { slots: 4, symbols: 6, tumblers: 2 }, codes: [[0, 1, 2, 3], [5, 5, 0, 0]] });
-    await t.guess(user(1), [0, 1, 2, 4]);
-    const first = await t.guess(user(1), [0, 1, 2, 3]);
-    expect(first.broadcast.map((m) => m.type)).toEqual(['guess_added', 'tumbler_cracked']);
-    expect(ok(first.response).lock).toMatchObject({ tumbler: 1, status: 'open', remaining: 1296, revealed: [[0, 1, 2, 3]] });
-    // The same code may be tried again on the new tumbler.
-    ok((await t.guess(user(2), [0, 1, 2, 4], 1)).response);
-    const last = await t.guess(user(2), [5, 5, 0, 0], 1);
-    expect(last.broadcast.map((m) => m.type)).toEqual(['guess_added', 'chest_cracked']);
-    expect(ok(last.response).lock).toMatchObject({ status: 'cracked', cracker: { name: 'player2' }, guessCount: 4, crackedAt: T0 + HOUR });
-    expect(codeOf((await t.guess(user(3), [0, 0, 0, 0], 1)).response)).toBe('LOCK_CLOSED');
+  const TWO: Difficulty = { slots: 4, symbols: 6, goal: 2, startCodes: 12 };
+
+  it('opens lock after lock, the chest at the goal, and never runs out', async () => {
+    const t = await setup({ difficulty: TWO, codes: [[0, 1, 2, 3]] });
+    for (let i = 0; i < 4; i++) {
+      const before = (await readLock(t.db, P))!;
+      const code = await t.secret();
+      const { response, broadcast } = await t.guess(user(i), code, i);
+      const { lock } = ok(response);
+      expect(broadcast.map((m) => m.type)).toEqual(['guess_added', 'tumbler_cracked']);
+      expect(broadcast[1]).toMatchObject({ tumbler: i, code, next: { clues: lock.clues, total: lock.total }, crackedAt: i === 1 ? T0 + HOUR : null });
+      expect(lock).toMatchObject({ tumbler: i + 1, status: 'open', remaining: lock.total, revealed: [...before.revealed, code] });
+      expect(lock.crackedAt).toBe(i >= 1 ? T0 + HOUR : null);
+      expect(lock.cracker?.name ?? null).toBe(i >= 1 ? 'player1' : null);
+      expect(lock.total).toBeLessThan(60);
+      expect(lock.clues.length).toBeGreaterThan(0);
+    }
   });
 
-  it('only one of many simultaneous winners cracks it', async () => {
+  it('a new lock keeps its own count, clues and duplicates', async () => {
+    const t = await setup({ difficulty: TWO, codes: [[0, 1, 2, 3]] });
+    await t.guess(user(1), [0, 1, 2, 3]);
+    const lock = (await readLock(t.db, P))!;
+    expect(codeOf((await t.guess(user(2), lock.clues[0]!.guess, 1)).response)).toBe('DUPLICATE');
+    const secret = await t.secret();
+    const other = secret.map((x) => (x + 1) % 6);
+    const r = ok((await t.guess(user(2), other, 1)).response);
+    expect(r.record).toMatchObject({ tumbler: 1, remainingBefore: lock.total });
+    expect(r.record.feedback).toEqual(evaluateGuess(secret, other));
+    expect(codeOf((await t.guess(user(3), [0, 0, 0, 0], 0)).response)).toBe('TUMBLER_MOVED');
+  });
+
+  it('only one of many simultaneous winners opens it', async () => {
     const t = await setup();
     const all = await Promise.all(Array.from({ length: 8 }, (_, n) => t.guess(user(n), [3, 1, 4, 1])));
     expect(all.filter((r) => r.response.ok)).toHaveLength(1);
-    expect(all.flatMap((r) => r.broadcast).filter((m) => m.type === 'chest_cracked')).toHaveLength(1);
-    expect(all.filter((r) => !r.response.ok).every((r) => codeOf(r.response) === 'LOCK_CLOSED')).toBe(true);
+    expect(all.flatMap((r) => r.broadcast).filter((m) => m.type === 'tumbler_cracked')).toHaveLength(1);
+    expect(all.filter((r) => !r.response.ok).every((r) => codeOf(r.response) === 'TUMBLER_MOVED')).toBe(true);
+    expect((await readLock(t.db, P))!.tumbler).toBe(1);
+    // The lock everyone sees is the one the server holds.
+    const held = new CandidateSet(EASY);
+    for (const c of (await readLock(t.db, P))!.clues) held.filter(c.guess, c.feedback);
+    expect(held.has(await t.secret())).toBe(true);
   });
 });
 
@@ -181,21 +211,33 @@ describe('closing time', () => {
     t.at(T0 + DAY);
     const late = await t.guess(user(1), [3, 1, 4, 1]);
     expect(codeOf(late.response)).toBe('LOCK_CLOSED');
-    expect(late.broadcast).toEqual([{ type: 'lock_held', codes: [[3, 1, 4, 1]] }]);
+    expect(late.broadcast).toEqual([{ type: 'lock_closed', status: 'held', codes: [[3, 1, 4, 1]] }]);
+    expect(late.closed?.status).toBe('held');
     expect((await readLock(t.db, P))!.status).toBe('held');
   });
 
-  it('just looking closes it too, and announces it once', async () => {
+  it('just looking closes it too, announces it once, and remembers how deep the crew got', async () => {
     const t = await setup();
+    await t.guess(user(9), [3, 1, 4, 1]);
     const looks = await Promise.all([1, 2, 3].map((n) => readInit(t.db, P, user(n), T0 + DAY + 5)));
     expect(looks.filter((l) => l!.closed)).toHaveLength(1);
-    expect(looks.every((l) => l!.init.lock.status === 'held' && l!.init.lock.revealed.length === 1)).toBe(true);
+    expect(looks.every((l) => l!.init.lock.status === 'cracked' && l!.init.lock.revealed.length === 2)).toBe(true);
+    expect(await readCrew(t.db)).toEqual({ record: 1, previous: { number: 1, depth: 1 } });
   });
 
-  it('never closes a cracked lock', async () => {
+  it('keeps the record when a worse day follows', async () => {
     const t = await setup();
-    await t.guess(user(1), [3, 1, 4, 1]);
-    expect((await readInit(t.db, P, null, T0 + 2 * DAY))!.init.lock.status).toBe('cracked');
+    await t.db.set('sub:crew', JSON.stringify({ record: 9, previous: { number: 0, depth: 9 } }));
+    await readInit(t.db, P, null, T0 + DAY);
+    expect(await readCrew(t.db)).toEqual({ record: 9, previous: { number: 1, depth: 0 } });
+  });
+
+  it('counts down to the next chest only while there is one to wait for', async () => {
+    const t = await setup();
+    expect((await readInit(t.db, P, null, T0 + HOUR))!.init.next).toEqual({ opensAt: T0 + DAY, slots: 5, symbols: 7 });
+    await t.db.set('sub:current', 't3_newer');
+    const over = (await readInit(t.db, P, null, T0 + DAY + 1))!.init;
+    expect(over).toMatchObject({ next: null, newer: 't3_newer' });
   });
 
   it('works out the next reset', () => {
@@ -206,15 +248,17 @@ describe('closing time', () => {
 });
 
 describe('the secret', () => {
-  it('is in nothing the client can see while a tumbler is shut', async () => {
-    // Digits that appear nowhere else as a run.
-    const t = await setup({ difficulty: { slots: 6, symbols: 8, tumblers: 2 }, codes: [[7, 1, 6, 2, 5, 3], [4, 4, 7, 0, 7, 1]] });
-    const g = await t.guess(user(1), [0, 1, 2, 3, 4, 5]);
-    const open = await t.guess(user(1), [7, 1, 6, 2, 5, 3]);
-    const init = await readInit(t.db, P, user(1), T0 + HOUR);
+  it('is in nothing the client can see while a lock is shut', async () => {
+    const t = await setup({ difficulty: { slots: 6, symbols: 8, goal: 2, startCodes: 40 }, codes: [[7, 1, 6, 2, 5, 3]] });
     const look = (x: unknown) => JSON.stringify(x).replace(/[^0-9]/g, '');
-    expect(look(g)).not.toContain('716253');
-    for (const seen of [open, init]) expect(look(seen)).not.toContain('447071');
+    const first = [await t.guess(user(1), [0, 1, 2, 3, 4, 5]), await readInit(t.db, P, user(1), T0 + HOUR)];
+    for (const seen of first) expect(look(seen)).not.toContain('716253');
+    const open = await t.guess(user(1), [7, 1, 6, 2, 5, 3]);
+    // Once open it is public: this is also proof that the check above can fail.
+    expect(look(open)).toContain('716253');
+    const next = (await t.secret()).join('');
+    const after = await t.guess(user(2), (await t.secret()).map((x) => (x + 3) % 8), 1);
+    for (const seen of [open, after, await readInit(t.db, P, user(2), T0 + HOUR)]) expect(look(seen)).not.toContain(next);
   });
 });
 
@@ -256,9 +300,9 @@ it('logged-out visitors can watch', async () => {
 });
 
 it('handles the biggest lock quickly', async () => {
-  const t = await setup({ difficulty: { slots: 6, symbols: 8, tumblers: 1 }, codes: [[7, 1, 6, 2, 5, 3]] });
+  const t = await setup({ difficulty: { slots: 6, symbols: 8, goal: 1, startCodes: 40 }, codes: [[7, 1, 6, 2, 5, 3]] });
   const t0 = performance.now();
-  ok((await t.guess(user(1), [0, 1, 2, 3, 4, 5])).response);
+  ok((await t.guess(user(1), [7, 1, 6, 2, 5, 3])).response); // opens it, so the next one is made too
   const ms = performance.now() - t0;
   console.info(`262,144 codes: ${ms.toFixed(0)} ms`);
   expect(ms).toBeLessThan(2000);
